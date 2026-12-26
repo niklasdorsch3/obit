@@ -113,3 +113,11 @@ test("example.csv is up to date and adds up to the worked example", () => {
   const last = Number(made.trim().split("\n").pop().split(",").pop());
   assert.ok(Math.abs(last - O.lifetimeRevenue({ age: 35, screenHours: 5, now })) < 0.01);
 });
+
+test("pages link to the current scripts and styles (run node tools/version.js)", () => {
+  const stamp = require("./tools/version.js");
+  for (const page of ["index.html", "sources.html"]) {
+    const html = require("fs").readFileSync(__dirname + "/" + page, "utf8");
+    assert.equal(html, stamp(html), page + " is out of date");
+  }
+});

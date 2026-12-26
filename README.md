@@ -32,7 +32,7 @@ Everything the obituary needs is after the `#`: `name` (if given), `total`, `hou
 
 ## Changing the numbers
 
-The numbers themselves are in `calc.js`, and `countries.js` holds life expectancy by country (rebuild it with `tools/countries.py`). Change the page and the code together: a test fails if they differ. `node tools/example.js > example.csv` rebuilds the year-by-year example.
+The numbers themselves are in `calc.js`, and `countries.js` holds life expectancy by country (rebuild it with `tools/countries.py`). Change the page and the code together: a test fails if they differ. `node tools/example.js > example.csv` rebuilds the year-by-year example. After changing a script or `style.css`, run `node tools/version.js` so browsers load the new file.
 
 ## Fonts
 
