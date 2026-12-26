@@ -1,6 +1,6 @@
 # obit
 
-Read your obituary: 1-2 sentences about how much ad money you made by scrolling. It's at [niklasdorsch.com/obit](https://niklasdorsch.com/obit/).
+Read your obituary: 1-2 sentences about how much ad money you made by scrolling. It's at [obit.day](https://obit.day/).
 
 ## Your info stays private
 
@@ -18,7 +18,7 @@ You can check all of this: the code is in this repo, and `app.js`, `calc.js` and
 
 ## How the total is worked out
 
-The [sources page](https://niklasdorsch.com/obit/sources.html) explains it in plain words, then lists every number with its source, calculation and weaknesses. [example.csv](example.csv) shows one example year by year.
+The [sources page](https://obit.day/sources.html) explains it in plain words, then lists every number with its source, calculation and weaknesses. [example.csv](example.csv) shows one example year by year.
 
 ## Run it
 
