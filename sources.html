@@ -18,7 +18,7 @@
     <h1>Where the numbers come from</h1>
     <p>For each year of your life from 2020, or from age 13 if that's later:</p>
     <p class="formula">hours you scroll a day × 365 × ad revenue per hour of scrolling</p>
-    <p>Ad revenue per hour is US social media ad revenue from adults, divided by all the hours US adults spend on social media. For 2025 that's about 72 cents.</p>
+    <p>Ad revenue per hour is US social media ad revenue from adults, divided by all the hours US adults spend on social media. For 2025 that's about 72 cents. After 2025 it goes up about 3% a year: 2% for inflation and 1% for growth.</p>
 
     <h2>Ad revenue per hour</h2>
     <div class="table">
@@ -44,6 +44,12 @@
       <dt>Ad revenue from under-18s, about 13%, which we take out</dt>
       <dd>Our calculation from <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0295337">Raffoul et al., PLOS ONE, 2023</a>, leaving out YouTube. The study models 2022, and we use the same share for every year.</dd>
 
+      <dt>Inflation, 2% a year after 2025</dt>
+      <dd>The Federal Reserve's <a href="https://www.federalreserve.gov/faqs/economy_14400.htm">long-run inflation target</a>.</dd>
+
+      <dt>Growth, 1% a year after 2025, on top of inflation</dt>
+      <dd>Our assumption. It's below the 1.7% a year the Congressional Budget Office projects for the whole US economy over 30 years, <a href="https://www.pgpf.org/article/national-debt-projected-to-hit-175-gdp-interest-totals-99-trillion/">as reported by the Peterson Foundation</a>. Social media ad revenue grew 32.6% in 2025.</dd>
+
       <dt>US adults</dt>
       <dd>US Census Bureau, <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/national/asrh/nc-est2025-agesex-res.csv">Vintage 2025 population estimates (CSV)</a>, ages 18 and over.</dd>
 
@@ -61,7 +67,7 @@
     <ul>
       <li>You live in the US.</li>
       <li>You scroll the same amount every day for life, starting no earlier than 2020.</li>
-      <li>Every year after 2025 earns what 2025 did, with no growth or inflation.</li>
+      <li>Growth and inflation stay steady for the rest of your life. The total adds up each year's dollars as they're earned, so it isn't in today's dollars.</li>
       <li>Your scrolling is worth the average. Real ad prices vary with who you are and what you buy.</li>
       <li>IAB doesn't say whether its social media figure includes YouTube. If it does, our figure per hour is too high.</li>
     </ul>
