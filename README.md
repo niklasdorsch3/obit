@@ -6,7 +6,7 @@ Read your obituary: 1-2 sentences about how much ad money you made by scrolling.
 
 **Everything you type stays in your browser.** The page does the math on your device and never sends your answers anywhere.
 
-- There's no server, database, account, cookie, analytics or tracking. The page loads nothing from other companies.
+- There's no server, database, account, cookie, analytics or tracking. The page loads nothing from other companies. The news headlines under the obituary are plain links, so those sites only know about you if you tap one.
 - Your age, screen time, scrolling time and country are never saved or put in a link.
 - Nobody sees your obituary unless you share the link. The link does stay in your own browser history, like any page you visit.
 

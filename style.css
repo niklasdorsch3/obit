@@ -33,6 +33,16 @@ button:hover { background: transparent; color: var(--ink); }
 #obituary-text { font-size: clamp(1.625rem, 5.5vw, 2.5rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.015em; text-wrap: pretty; }
 .actions { font: 400 1rem/1.5 var(--sans); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2.25rem; }
 
+.owners { margin-top: 4rem; border-top: 3px solid var(--ink); padding-top: 1rem; }
+.owners h2 { margin: 0; font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+.owners p { margin-top: 0.35rem; font: 400 0.875rem/1.5 var(--sans); color: var(--faded); }
+.owners ul { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+.owners li { border-top: 1px solid var(--ink); padding: 0.75rem 0 1.5rem; }
+.owners a { display: block; font-size: 1.3125rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; }
+.owners a:hover { text-decoration: underline; }
+.owners span { display: block; margin-top: 0.4rem; font: 400 0.875rem/1.4 var(--sans); color: var(--faded); }
+@media (max-width: 34rem) { .owners ul { grid-template-columns: 1fr; } }
+
 footer { display: flex; gap: 1.25rem; font: 400 0.875rem/1.5 var(--sans); }
 footer a { color: var(--faded); text-decoration: none; }
 footer a:hover { color: var(--ink); text-decoration: underline; }
