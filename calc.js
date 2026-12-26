@@ -17,6 +17,10 @@
   const SOCIAL_MINUTES = { 2020: 65, 2021: 65, 2022: 70.5, 2023: 76, 2024: 81.5, 2025: 87 };
   const LAST = 2025;
 
+  // Yearly growth in ad dollars per hour after LAST: inflation, plus real growth.
+  const INFLATION = 0.02;
+  const REAL_GROWTH = 0.01;
+
   // The time figures cover adults only, so take out revenue from under-18s.
   const ADULT_SHARE_OF_REVENUE = 0.87;
 
@@ -39,11 +43,12 @@
     2.2,
   ];
 
-  // Ad dollars per hour of scrolling. Years after LAST use LAST's rate.
+  // Ad dollars per hour of scrolling. Years after LAST grow from LAST's rate.
   function ratePerScrollHour(year) {
     const y = Math.min(year, LAST);
     const hours = ADULTS[y] * (SOCIAL_MINUTES[y] / 60) * 365;
-    return (AD_REVENUE[y] * ADULT_SHARE_OF_REVENUE) / hours;
+    const growth = ((1 + INFLATION) * (1 + REAL_GROWTH)) ** (year - y);
+    return ((AD_REVENUE[y] * ADULT_SHARE_OF_REVENUE) / hours) * growth;
   }
 
   // scrollHours is optional. now is a decimal year, such as 2026.5.

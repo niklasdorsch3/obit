@@ -6,18 +6,23 @@ const now = 2027;
 
 test("2025 rate is adult social ad revenue over adult scrolling hours", () => {
   assert.ok(Math.abs(O.ratePerScrollHour(2025) - 0.717) < 0.001);
-  assert.equal(O.ratePerScrollHour(2060), O.ratePerScrollHour(2025));
+});
+test("rate grows by 2% inflation and 1% real growth after 2025", () => {
+  assert.ok(Math.abs(O.ratePerScrollHour(2026) / O.ratePerScrollHour(2025) - 1.0302) < 1e-9);
+  assert.ok(Math.abs(O.ratePerScrollHour(2035) / O.ratePerScrollHour(2025) - 1.0302 ** 10) < 1e-9);
 });
 test("total matches a hand calculation", () => {
   let expected = 0;
-  for (let y = 2020; y < 2027; y++) expected += O.ratePerScrollHour(y);
-  expected = (expected + 45.6 * O.ratePerScrollHour(2025)) * 2 * 365;
+  for (let y = 2020; y < 2072; y++) expected += O.ratePerScrollHour(y);
+  expected = (expected + 0.6 * O.ratePerScrollHour(2072)) * 2 * 365;
   const got = O.lifetimeRevenue({ age: 35, screenHours: 5, scrollHours: 2, now });
   assert.ok(Math.abs(got - expected) < 0.01);
 });
 test("scrolling starts at 13", () => {
   const got = O.lifetimeRevenue({ age: 13, screenHours: 1, scrollHours: 1, now });
-  assert.ok(Math.abs(got - 66.6 * 365 * O.ratePerScrollHour(2025)) < 0.01);
+  let rates = 0.6 * O.ratePerScrollHour(2093);
+  for (let y = 2027; y < 2093; y++) rates += O.ratePerScrollHour(y);
+  assert.ok(Math.abs(got - 365 * rates) < 0.01);
 });
 test("blank scrolling uses the typical share, and zero gives zero", () => {
   assert.ok(Math.abs(O.TYPICAL_SCROLL_SHARE - 0.328) < 0.001);
