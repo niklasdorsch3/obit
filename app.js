@@ -49,6 +49,13 @@
   // A field can't show its error while it's folded away.
   $("more").addEventListener("invalid", () => { $("more").open = true; }, true);
 
+  // Say where to find screen time on the phone they're using.
+  const phone = /iPhone|Android/.exec(navigator.userAgent);
+  if (phone) {
+    $("where").textContent = { iPhone: "iPhone: Settings → Screen Time", Android: "Android: Settings → Digital Wellbeing" }[phone[0]];
+    $("where").hidden = false;
+  }
+
   let trip = 0;
 
   const shortDate = (date) => date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
