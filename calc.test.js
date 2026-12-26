@@ -36,10 +36,18 @@ test("every allowed age works", () => {
     assert.ok(O.lifetimeRevenue({ age, screenHours: 24, now }) > 0);
 });
 test("link round trips and holds only output", () => {
-  const result = { name: "Zoë & Bob #1", total: 23900, version: 2 };
+  const result = { name: "Zoë & Bob #1", total: 23900, date: "2072-03-14", version: 2 };
   const link = O.encodeResult(result);
   assert.deepEqual(O.decodeResult("#" + link), result);
-  assert.deepEqual([...new URLSearchParams(link).keys()], ["name", "total", "v"]);
+  assert.deepEqual([...new URLSearchParams(link).keys()], ["name", "total", "date", "v"]);
+});
+test("death date falls in the expected year", () => {
+  assert.equal(O.deathDate({ age: 35, now, random: 0 }), "2072-01-01");
+  assert.equal(O.deathDate({ age: 35, now, random: 0.9999 }), "2072-12-30");
+});
+test("missing or bad dates are ignored", () => {
+  for (const d of ["", "&date=2072-02-31", "&date=2072-13-01", "&date=soon"])
+    assert.equal(O.decodeResult("#total=5&v=0" + d).date, null);
 });
 test("bad links are rejected", () => {
   for (const bad of ["", "#", "#total=-5&v=0", "#total=abc&v=0", "#total=5", "#total=99999999&v=0"])

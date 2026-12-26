@@ -65,16 +65,32 @@
     return total;
   }
 
+  // A day in the year the reader is expected to die, as YYYY-MM-DD.
+  // random is a number from 0 up to 1 that picks the day.
+  function deathDate({ age, now, random }) {
+    const year = Math.floor(now + YEARS_LEFT[Math.floor(age)]);
+    const day = new Date(Date.UTC(year, 0, 1 + Math.floor(random * 365)));
+    return day.toISOString().slice(0, 10);
+  }
+
+  function isDate(text) {
+    if (!/^2[01]\d\d-\d\d-\d\d$/.test(text || "")) return false;
+    const day = new Date(text + "T00:00:00Z");
+    return !isNaN(day) && day.toISOString().slice(0, 10) === text;
+  }
+
   function roundMoney(amount) {
     const step = amount >= 1000 ? 100 : 10;
     return Math.round(amount / step) * step;
   }
 
-  // The link holds only what the obituary shows: name, total, and which wording.
-  function encodeResult({ name, total, version }) {
+  // The link holds only what the obituary shows: name, total, date
+  // of the paper, and which wording.
+  function encodeResult({ name, total, date, version }) {
     const params = new URLSearchParams();
     if (name) params.set("name", name);
     params.set("total", total);
+    params.set("date", date);
     params.set("v", version);
     return params.toString();
   }
@@ -85,11 +101,13 @@
     const version = params.get("v");
     if (!/^\d{1,7}$/.test(total || "") || !/^\d{1,2}$/.test(version || "")) return null;
     const name = (params.get("name") || "").trim().slice(0, 60);
-    return { name, total: Number(total), version: Number(version) };
+    // Links made before the date was added don't have one.
+    const date = isDate(params.get("date")) ? params.get("date") : null;
+    return { name, total: Number(total), date, version: Number(version) };
   }
 
   root.Obit = {
-    MIN_AGE, MAX_AGE, YEARS_LEFT, TYPICAL_SCROLL_SHARE, ratePerScrollHour, lifetimeRevenue, roundMoney,
+    MIN_AGE, MAX_AGE, YEARS_LEFT, TYPICAL_SCROLL_SHARE, ratePerScrollHour, lifetimeRevenue, deathDate, roundMoney,
     encodeResult, decodeResult,
   };
 })(globalThis);

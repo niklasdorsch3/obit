@@ -6,7 +6,7 @@ Static files, no build step, no dependencies. Open `index.html`, or run `python3
 
 ## Shared links
 
-Everything the obituary needs is after the `#`: `name` (if given), `total`, and `v` (which wording). Age, screen time and scrolling hours are never in the link. Browsers don't send the part after `#` to the server.
+Everything the obituary needs is after the `#`: `name` (if given), `total`, `date` (of the paper, a random day in the year they're expected to die), and `v` (which wording). Age, screen time and scrolling hours are never in the link. Browsers don't send the part after `#` to the server.
 
 `v` is a position in the `OBITUARIES` list in `app.js`, so only add new wordings to the end.
 

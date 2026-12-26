@@ -18,11 +18,18 @@
     return year + (date - start) / (new Date(year + 1, 0, 1) - start);
   }
 
+  function showDate(date) {
+    $("date").textContent = date.toLocaleDateString("en-US", {
+      weekday: "long", year: "numeric", month: "long", day: "numeric",
+    });
+  }
+
   function render(moveFocus) {
     const result = Obit.decodeResult(location.hash);
     $("form-view").hidden = Boolean(result);
     $("obituary-view").hidden = !result;
     $("status").textContent = "";
+    showDate(result && result.date ? new Date(result.date + "T00:00:00") : new Date());
     if (!result) {
       document.title = "Obituaries | The Daily Feed";
       if (moveFocus) $("form-title").focus();
@@ -46,15 +53,18 @@
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    const age = Number(form.age.value);
+    const now = decimalYear(new Date());
     const total = Obit.lifetimeRevenue({
-      age: Number(form.age.value),
+      age,
       screenHours: Number(form.screen.value),
       scrollHours: form.scroll.value === "" ? null : Number(form.scroll.value),
-      now: decimalYear(new Date()),
+      now,
     });
     location.hash = Obit.encodeResult({
       name: form.name.value.trim(),
       total: Obit.roundMoney(total),
+      date: Obit.deathDate({ age, now, random: Math.random() }),
       version: Math.floor(Math.random() * OBITUARIES.length),
     });
   });
@@ -86,8 +96,5 @@
 
   window.addEventListener("hashchange", () => render(true));
   window.addEventListener("popstate", () => render(false));
-  $("date").textContent = new Date().toLocaleDateString("en-US", {
-    weekday: "long", year: "numeric", month: "long", day: "numeric",
-  });
   render(false);
 })();
