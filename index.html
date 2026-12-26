@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obituaries | The Daily Feed</title>
+  <meta name="description" content="Find out how much ad money you'll make for the internet in your lifetime.">
+  <meta property="og:title" content="Obituaries | The Daily Feed">
+  <meta property="og:description" content="A life, measured in ad revenue.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://niklasdorsch.com/obit/">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="masthead">The Daily Feed</p>
+    <div class="dateline">
+      <span id="date"></span>
+      <span>Proudly owned by big tech</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="form-view">
+      <h1 id="form-title" tabindex="-1">Your obituary, early</h1>
+      <form id="form" autocomplete="off">
+        <div class="field">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" inputmode="numeric" min="13" max="100" step="1" required>
+        </div>
+        <div class="field">
+          <label for="screen">Phone screen time, hours a day</label>
+          <input id="screen" name="screen" type="number" inputmode="decimal" min="0" max="24" step="any" required>
+        </div>
+        <div class="field">
+          <label for="scroll">Hours of that spent scrolling <span class="optional">(optional)</span></label>
+          <input id="scroll" name="scroll" type="number" inputmode="decimal" min="0" max="24" step="any">
+        </div>
+        <div class="field">
+          <label for="name">Name <span class="optional">(optional, appears in the link you share)</span></label>
+          <input id="name" name="name" type="text" maxlength="60">
+        </div>
+        <button type="submit">Write my obituary</button>
+      </form>
+      <noscript><p>This page needs JavaScript to write your obituary.</p></noscript>
+    </section>
+
+    <article id="obituary-view" hidden>
+      <h1 id="obituary-text" tabindex="-1"></h1>
+      <div class="actions">
+        <button type="button" id="share">Share</button>
+        <a href="./" id="again">Write your own</a>
+        <span id="status" role="status"></span>
+      </div>
+    </article>
+  </main>
+
+  <footer><a href="sources.html">Sources</a></footer>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

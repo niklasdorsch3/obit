@@ -1,0 +1,19 @@
+# obit
+
+A single page that writes your obituary: how much ad money you made by scrolling. Lives at [niklasdorsch.com/obit](https://niklasdorsch.com/obit/).
+
+Static files, no build step, no dependencies. Open `index.html`, or run `python3 -m http.server`. Run the tests with `node --test`.
+
+## Shared links
+
+Everything the obituary needs is after the `#`: `name` (if given), `total`, and `v` (which wording). Age, screen time and scrolling hours are never in the link. Browsers don't send the part after `#` to the server.
+
+`v` is a position in the `OBITUARIES` list in `app.js`, so only add new wordings to the end.
+
+## The estimate
+
+The formula, every number, its source and the assumptions are on the sources page, `sources.html`. The numbers themselves are at the top of `calc.js`. Change both together.
+
+## Fonts
+
+UnifrakturCook and Old Standard TT, under the SIL Open Font License. Licenses are in `fonts/`.

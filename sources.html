@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sources | The Daily Feed</title>
+  <meta name="description" content="Where the numbers in your obituary come from.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="masthead"><a href="./">The Daily Feed</a></p>
+    <div class="dateline"><span>Sources</span><span>Checked December 26, 2026</span></div>
+  </header>
+
+  <main class="sources">
+    <h1>Where the numbers come from</h1>
+    <p>For each year of your life from 2020, or from age 13 if that's later:</p>
+    <p class="formula">hours you scroll a day × 365 × ad revenue per hour of scrolling</p>
+    <p>Ad revenue per hour is US social media ad revenue from adults, divided by all the hours US adults spend on social media. For 2025 that's about 72 cents.</p>
+
+    <h2>Ad revenue per hour</h2>
+    <div class="table">
+      <table>
+        <thead><tr><th scope="col">Year</th><th scope="col">Social media ad revenue</th><th scope="col">US adults</th><th scope="col">Social media per adult, per day</th><th scope="col">Per hour</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2020</th><td>$41.5B</td><td>257.9M</td><td>1h 5m</td><td>$0.35</td></tr>
+          <tr><th scope="row">2021</th><td>$57.7B</td><td>259.1M</td><td>1h 5m</td><td>$0.49</td></tr>
+          <tr><th scope="row">2022</th><td>$59.7B</td><td>261.2M</td><td>1h 11m*</td><td>$0.46</td></tr>
+          <tr><th scope="row">2023</th><td>$64.9B</td><td>264.1M</td><td>1h 16m*</td><td>$0.46</td></tr>
+          <tr><th scope="row">2024</th><td>$88.7B</td><td>267.5M</td><td>1h 22m*</td><td>$0.58</td></tr>
+          <tr><th scope="row">2025</th><td>$117.7B</td><td>269.8M</td><td>1h 27m</td><td>$0.72</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">* We found no public figure, so this is a straight line between 2021 and 2025.</p>
+
+    <h2>Sources</h2>
+    <dl>
+      <dt>Social media ad revenue</dt>
+      <dd>IAB/PwC Internet Advertising Revenue Reports: <a href="https://iab.com/wp-content/uploads/2025/04/IAB_PwC-Internet-Ad-Revenue-Report-Full-Year-2024.pdf">2020 to 2024, page 21</a>, and <a href="https://www.iab.com/news/digital-ad-revenue-climbs-to-nearly-300b-as-iab-celebrates-30-year-anniversary/">2025</a>.</dd>
+
+      <dt>Ad revenue from under-18s, about 13%, which we take out</dt>
+      <dd>Our calculation from <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0295337">Raffoul et al., PLOS ONE, 2023</a>, leaving out YouTube. The study models 2022, and we use the same share for every year.</dd>
+
+      <dt>US adults</dt>
+      <dd>US Census Bureau, <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/national/asrh/nc-est2025-agesex-res.csv">Vintage 2025 population estimates (CSV)</a>, ages 18 and over.</dd>
+
+      <dt>Time on social media</dt>
+      <dd>eMarketer: <a href="https://www.emarketer.com/content/us-adults-added-1-hour-of-digital-time-2020">2020</a>, <a href="https://www.emarketer.com/content/politics-didnt-make-people-spend-less-time-on-social">2021 forecast</a> and <a href="https://www.emarketer.com/content/consumers-overwhelmingly-use-social-media-keep-up-with-times">2025 forecast</a>. The last page, from March 2025, doesn't name the year or say "adults", so we're inferring both. eMarketer's social media figures <a href="https://www.emarketer.com/content/time-spent-with-social-video-2024">leave out YouTube</a>.</dd>
+
+      <dt>Typical scrolling, 33% of phone time, if you leave that field blank</dt>
+      <dd>1h 27m of social media, of which <a href="https://s3.amazonaws.com/media.mediapost.com/uploads/NielsenQ3TotalAudienceReport.pdf">78% is on a phone (Nielsen, 2018)</a>, divided by <a href="https://www.emarketer.com/content/connected-tv-poised-gain-us-viewership-advertiser-interest">3h 26m of phone time (eMarketer forecast for 2023)</a>. These were the newest figures we could trace to their source.</dd>
+
+      <dt>Life expectancy at your age</dt>
+      <dd>CDC, <a href="https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/75-05/Table01.xlsx">United States Life Tables, 2024, Table 1 (spreadsheet)</a>.</dd>
+    </dl>
+
+    <h2>What we assume</h2>
+    <ul>
+      <li>You live in the US.</li>
+      <li>You scroll the same amount every day for life, starting no earlier than 2020.</li>
+      <li>Every year after 2025 earns what 2025 did, with no growth or inflation.</li>
+      <li>Your scrolling is worth the average. Real ad prices vary with who you are and what you buy.</li>
+      <li>IAB doesn't say whether its social media figure includes YouTube. If it does, our figure per hour is too high.</li>
+    </ul>
+    <p><a href="./">Back to the obituaries</a></p>
+  </main>
+</body>
+</html>
