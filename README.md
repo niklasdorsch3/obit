@@ -16,4 +16,4 @@ The formula, every number, its source and the assumptions are on the sources pag
 
 ## Fonts
 
-UnifrakturCook and Old Standard TT, under the SIL Open Font License. Licenses are in `fonts/`.
+Newsreader and Libre Franklin, under the SIL Open Font License. Licenses are in `fonts/`.
