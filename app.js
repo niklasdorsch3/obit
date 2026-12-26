@@ -5,7 +5,7 @@
   const OBITUARIES = [
     {
       line: (money) => `A lifetime of scrolling made us ${money}`,
-      died: (name, on) => `${name} passed away peacefully${on}, phone in hand.`,
+      died: (name, on, hours) => `${name} passed away peacefully${on}, phone in hand, after ${hours} of scrolling.`,
       survived: "Survived by our profits, and by a habit we designed.",
       pay: (hourly) => `It earned us ${hourly} an hour.`,
     },
@@ -17,31 +17,32 @@
     },
     {
       line: (money) => `An unpaid career, worth ${money} to us`,
-      died: (name, on) => `${name} passed away peacefully${on}, mid-scroll.`,
+      died: (name, on, hours) => `${name} passed away peacefully${on}, mid-scroll, after ${hours} on the job.`,
       survived: "Survived by a feed we built to be impossible to put down.",
       pay: (hourly) => `It made us ${hourly} an hour.`,
     },
     {
       line: (money) => `Made us ${money}, and never asked for a cut`,
-      died: (name, on) => `${name} left us${on}, with one more video to go.`,
+      died: (name, on, hours) => `${name} left us${on} after ${hours} of scrolling, with one more video to go.`,
       survived: "Survived by our record profits.",
       pay: (hourly) => `We made ${hourly} an hour from someone who couldn't stop, and we're so proud.`,
     },
     {
       line: (money) => `One precious life, ${money} in ad revenue`,
-      died: (name, on) => `${name} passed away${on}, surrounded by notifications.`,
+      died: (name, on, hours) => `${name} passed away${on}, surrounded by notifications, after ${hours} of scrolling.`,
       survived: "Survived by an addiction we made ourselves.",
       pay: (hourly) => `It pays us ${hourly} an hour, so in lieu of flowers, please keep scrolling.`,
     },
   ];
   const NO_REVENUE = {
     line: (money) => `Made us ${money} in ad revenue`,
-    died: (name, on) => `${name} passed away${on}.`,
+    died: (name, on, hours) => `${name} passed away${on}, after ${hours} of scrolling.`,
     survived: "We have no further comment at this time.",
   };
 
   // Lifetime hours of scrolling, to two digits: "31,000 hours".
   function hoursScrolled({ total, hourly }) {
+    if (total === 0) return hourly ? "a few hours" : "0 hours";
     if (!hourly) return "a lifetime";
     return Number((total / hourly).toPrecision(2)).toLocaleString("en-US") + " hours";
   }

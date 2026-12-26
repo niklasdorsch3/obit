@@ -11,7 +11,7 @@ Read your obituary: a short newspaper obituary about how much ad money you made 
 - Your name and age stay filled in if you refresh. Your browser holds them for that tab only and clears them when you close it. Screen time, scrolling time and country are never saved.
 - Nobody sees your obituary unless you share the link. The link does stay in your own browser history, like any page you visit.
 
-If you share the link, the people you send it to can see what the obituary shows: your name (if you typed one), the total, the average per hour and the date. The date is in the year you're expected to die, so someone could use it to work out roughly how old you are. Leave the name blank to keep it out of the link.
+If you share the link, the people you send it to can see what the obituary shows: your name (if you typed one), the total, the hours scrolled, the average per hour and the date. The date is in the year you're expected to die, so someone could use it to work out roughly how old you are. Leave the name blank to keep it out of the link.
 
 The site is hosted on GitHub Pages. Like any web host, GitHub can see that someone visited, including their IP address. It can't see what you typed or what's in your obituary.
 
