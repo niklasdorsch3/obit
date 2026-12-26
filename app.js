@@ -56,7 +56,8 @@
   }
 
   const MONTHS = Array.from({ length: 12 }, (_, m) => new Date(2000, m, 1).toLocaleDateString("en-US", { month: "long" }));
-  const shortDate = (date) => `${MONTHS[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+  const monthDay = (date) => `${MONTHS[date.getMonth()]} ${date.getDate()}, `;
+  const shortDate = (date) => monthDay(date) + date.getFullYear();
 
   function showDate(date) {
     $("weekday").textContent = date.toLocaleDateString("en-US", { weekday: "long" }) + ", ";
@@ -101,38 +102,67 @@
     return place;
   }
 
+  function showToday(date) {
+    $("today-month").textContent = monthDay(date);
+    $("today-year").textContent = date.getFullYear();
+  }
+
   // Run today's date forward to the given one, move it to its place on the
-  // newspaper, then call arrive. The year, month and day each turn like a dial.
+  // newspaper, then call arrive. The year turns first, then the month and day.
   function travel(to, arrive) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return arrive();
     const from = new Date();
     const years = to.getFullYear() - from.getFullYear();
     const months = (to.getMonth() - from.getMonth() + 12) % 12;
-    const days = to.getDate() - from.getDate();
-    const length = 4000;
+    const days = (to.getDate() - from.getDate() + 31) % 31;
+    const yearLength = 3000;
+    const dayLength = 1800;
+    const sine = (t) => (1 - Math.cos(Math.PI * Math.min(Math.max(t, 0), 1))) / 2;
+    function dateAt(time) {
+      const spin = sine((time - yearLength) / dayLength);
+      const year = from.getFullYear() + Math.round(years * sine(time / yearLength));
+      const month = (from.getMonth() + Math.round(months * spin)) % 12;
+      const day = ((from.getDate() - 1 + Math.round(days * spin)) % 31) + 1;
+      return new Date(year, month, Math.min(day, new Date(year, month + 1, 0).getDate()));
+    }
     $("go").disabled = true;
-
     window.scrollTo(0, 0);
+
     const place = printedAt(to);
     const view = $("form-view").getBoundingClientRect();
     const box = $("today").getBoundingClientRect();
     const middle = (box.top + box.bottom) / 2;
     const size = parseFloat(getComputedStyle($("today")).fontSize);
-    $("today").style.transform = `translateY(${(view.top + view.bottom) / 2 - middle}px) scale(${Math.min(1.9, view.width / 170)})`;
+
+    // Give the month and day the room of the widest one coming up, filled from
+    // the right, so the year doesn't move when they change.
+    const width = (date) => {
+      showToday(date);
+      return $("today-month").getBoundingClientRect().width;
+    };
+    const last = width(to);
+    let widest = last;
+    for (let time = yearLength; time < yearLength + dayLength; time += 16) widest = Math.max(widest, width(dateAt(time)));
+    const first = width(from);
+    const extra = widest - first;
+    $("today-month").style.width = `${widest}px`;
+    $("today").style.marginLeft = `${-extra}px`;
+    const move = (x, y, scale) => { $("today").style.transform = `translate(${x}px, ${y}px) scale(${scale})`; };
+
+    const grown = Math.min(1.9, view.width / (box.width + extra));
+    $("today").getBoundingClientRect(); // settle the new width before the move starts
     document.documentElement.classList.add("travelling");
+    move(extra, (view.top + view.bottom) / 2 - middle, grown);
 
     const start = performance.now();
-    function step(time) {
-      const t = Math.min(Math.max((time - start) / length, 0), 1);
-      const eased = (1 - Math.cos(Math.PI * t)) / 2;
-      const year = from.getFullYear() + Math.round(years * eased);
-      const month = (from.getMonth() + Math.round(months * eased)) % 12;
-      const day = Math.min(from.getDate() + Math.round(days * eased), new Date(year, month + 1, 0).getDate());
-      $("today").textContent = shortDate(new Date(year, month, day));
-      trip = t < 1 ? requestAnimationFrame(step) : setTimeout(land, 500);
+    function step(now) {
+      const time = now - start;
+      showToday(dateAt(time));
+      trip = time < yearLength + dayLength ? requestAnimationFrame(step) : setTimeout(land, 500);
     }
     function land() {
-      $("today").style.transform = `translate(${place.left - box.left}px, ${place.middle - middle}px) scale(${place.size / size})`;
+      const scale = place.size / size;
+      move(place.left - (box.left - extra) - scale * (widest - last), place.middle - middle, scale);
       trip = setTimeout(arrive, 1150);
     }
     trip = requestAnimationFrame(step);
@@ -145,7 +175,8 @@
     $("go").disabled = false;
     document.documentElement.classList.remove("travelling");
     $("today").style.transform = "";
-    $("today").textContent = shortDate(new Date());
+    $("today-month").style.width = $("today").style.marginLeft = "";
+    showToday(new Date());
     document.documentElement.classList.toggle("machine", !result);
     document.documentElement.classList.toggle("arrive", Boolean(result));
     $("form-view").hidden = Boolean(result);

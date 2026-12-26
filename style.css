@@ -73,6 +73,7 @@ dd { margin: 0.15rem 0 0; }
 .machine body { max-width: 23rem; font-family: var(--sans); }
 .machine main { display: flex; flex-direction: column; justify-content: center; padding: 1rem 0; }
 #today { width: fit-content; font: 400 1.0625rem/1.4 var(--sans); color: var(--faded); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#today-month { display: inline-block; text-align: right; white-space: pre; }
 #form-title { font: 500 clamp(2.25rem, 11vw, 2.75rem)/1.05 var(--sans); letter-spacing: -0.04em; margin: 0.4rem 0 0.75rem; }
 #more summary { width: fit-content; padding: 0.4rem 0; font: 400 0.75rem/1.5 var(--sans); color: var(--faded); list-style: none; cursor: pointer; }
 #more summary::-webkit-details-marker { display: none; }
