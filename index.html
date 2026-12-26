@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Read your obituary</title>
   <meta name="description" content="Find out how much ad money you'll make for the internet in your lifetime.">
-  <meta property="og:title" content="Obituaries | The Daily Feed">
-  <meta property="og:description" content="A life, measured in ad revenue.">
+  <meta property="og:title" content="Read my obituary">
+  <meta property="og:description" content="It's already written.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://obit.day/">
   <link rel="icon" href="data:,">
@@ -34,18 +34,21 @@
           <label for="screen">Phone screen time <span>hours a day</span></label>
           <input id="screen" placeholder="0" name="screen" type="number" inputmode="decimal" min="0" max="24" step="any" required>
         </div>
-        <div class="field">
-          <label for="scroll">Time spent scrolling <span>hours a day, optional</span></label>
-          <input id="scroll" placeholder="0" name="scroll" type="number" inputmode="decimal" min="0" max="24" step="any">
-        </div>
-        <div class="field">
-          <label for="country">Country <span>optional</span></label>
-          <select id="country" name="country"></select>
-        </div>
-        <div class="field">
-          <label for="name">Name <span>optional, shown in shared link</span></label>
-          <input id="name" placeholder="Jane Doe" name="name" type="text" maxlength="60">
-        </div>
+        <details id="more">
+          <summary>Add more</summary>
+          <div class="field">
+            <label for="scroll">Time spent scrolling <span>hours a day, optional</span></label>
+            <input id="scroll" placeholder="0" name="scroll" type="number" inputmode="decimal" min="0" max="24" step="any">
+          </div>
+          <div class="field">
+            <label for="country">Country <span>optional</span></label>
+            <select id="country" name="country"></select>
+          </div>
+          <div class="field">
+            <label for="name">Name <span>optional, shown in shared link</span></label>
+            <input id="name" placeholder="Jane Doe" name="name" type="text" maxlength="60">
+          </div>
+        </details>
         <button type="submit" id="go">Go</button>
       </form>
       <noscript><p>This page needs JavaScript to write your obituary.</p></noscript>

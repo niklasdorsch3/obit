@@ -46,6 +46,9 @@
     .sort(([a], [b]) => a.localeCompare(b, "en"))
     .forEach(([name, code]) => form.country.add(new Option(name, code, code === "US", code === "US")));
 
+  // A field can't show its error while it's folded away.
+  $("more").addEventListener("invalid", () => { $("more").open = true; }, true);
+
   let trip = 0;
 
   // Run the year on the form forward to the given one, then call arrive.
@@ -126,7 +129,7 @@
     const touch = matchMedia("(pointer: coarse)").matches;
     if (touch && navigator.share) {
       try {
-        await navigator.share({ title: document.title, url: location.href });
+        await navigator.share({ title: "Read my obituary", url: location.href });
       } catch (error) {
         if (error.name !== "AbortError") $("status").textContent = "Sharing failed. Copy the link from the address bar.";
       }
@@ -143,6 +146,8 @@
   $("again").addEventListener("click", (event) => {
     event.preventDefault();
     form.reset();
+    checkScroll();
+    $("more").open = false;
     history.pushState(null, "", location.pathname + location.search);
     render(true);
   });
