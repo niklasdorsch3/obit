@@ -30,7 +30,8 @@
 
     <h2>An example</h2>
     <p>A 35-year-old in the US is on their phone 5 hours a day. We assume about 1.6 of those hours are scrolling. They made $1,874 from 2020 to 2026, and will make $50,368 more over the next 46 years. That adds up to $52,242.</p>
-    <p>Their obituary rounds it to <b>$52,200</b>.</p>
+    <p>Their obituary rounds it to <b>$52,200</b>. Divided by every hour they'll ever scroll, that's <b><data data-check="example.hourly" value="1.6568">$1.66</data> an hour</b>. They're paid none of it.</p>
+    <p>That's higher than 72 cents because it's an average over their whole life, and an hour is worth more every year.</p>
 
     <h2>How sure are we?</h2>
     <p>It's a rough estimate. The ad money, population and life expectancy come from published reports. The biggest guess is the future, where most of the total comes from: nobody knows what ads will cost in 40 years, or how much you'll scroll.</p>
@@ -55,7 +56,8 @@
       <li><b>US ad revenue per hour after 2025</b> = the 2025 figure × ((1 + inflation (<a href="#s6">S6</a>)) × (1 + growth (<a href="#s7">S7</a>))) for each year since.</li>
       <li><b>First year</b> = 2020, or the year the person turned 13 if that's later. <b>Last year</b> = now + years left to live (<a href="#s8">S8</a>).</li>
       <li><b>Total</b> = hours scrolled a day × 365 × ad revenue per hour, added up from first year to last, × country (<a href="#s9">S9</a>). Each year is also multiplied by the factor for the person's age (<a href="#s10">S10</a>) in the middle of that year. Part years count in proportion.</li>
-      <li><b>Rounding</b>: to the nearest $100, or the nearest $10 under $1,000.</li>
+      <li><b>Average per hour</b> = total before rounding ÷ (hours scrolled a day × 365 × years from first to last).</li>
+      <li><b>Rounding</b>: to the nearest $100, or the nearest $10 under $1,000. The average per hour is to the nearest cent.</li>
     </ol>
 
     <h2>Ad revenue per hour, US</h2>

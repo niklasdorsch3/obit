@@ -85,11 +85,19 @@
     return ((AD_REVENUE[y] * ADULT_SHARE_OF_REVENUE) / hours) * growth;
   }
 
+  // First and last moments of scrolling, as decimal years, and hours scrolled a day.
+  function scrolling({ age, screenHours, scrollHours, country, now }) {
+    return {
+      start: Math.max(START_YEAR, now - (age - MIN_AGE)),
+      end: now + yearsLeft(age, country),
+      hours: scrollHours == null ? screenHours * TYPICAL_SCROLL_SHARE : scrollHours,
+    };
+  }
+
   // scrollHours and country are optional. now is a decimal year, such as 2026.5.
-  function lifetimeRevenue({ age, screenHours, scrollHours, country, now }) {
-    const start = Math.max(START_YEAR, now - (age - MIN_AGE));
-    const end = now + yearsLeft(age, country);
-    const hours = scrollHours == null ? screenHours * TYPICAL_SCROLL_SHARE : scrollHours;
+  function lifetimeRevenue(person) {
+    const { age, country, now } = person;
+    const { start, end, hours } = scrolling(person);
 
     let total = 0;
     for (let year = Math.floor(start); year < end; year++) {
@@ -99,6 +107,12 @@
       total += (to - from) * hours * 365 * ratePerScrollHour(year) * ageFactor(ageThen);
     }
     return total * countryShare(country);
+  }
+
+  // Lifetime ad dollars divided by lifetime hours of scrolling.
+  function averagePerHour(person) {
+    const { start, end, hours } = scrolling(person);
+    return hours > 0 ? lifetimeRevenue(person) / ((end - start) * hours * 365) : 0;
   }
 
   // A day in the year the reader is expected to die, as YYYY-MM-DD.
@@ -120,12 +134,13 @@
     return Math.round(amount / step) * step;
   }
 
-  // The link holds only what the obituary shows: name, total, date
-  // of the paper, and which wording.
-  function encodeResult({ name, total, date, version }) {
+  // The link holds only what the obituary shows: name, total,
+  // average per hour, date of the paper, and which wording.
+  function encodeResult({ name, total, hourly, date, version }) {
     const params = new URLSearchParams();
     if (name) params.set("name", name);
     params.set("total", total);
+    params.set("hourly", hourly.toFixed(2));
     params.set("date", date);
     params.set("v", version);
     return params.toString();
@@ -137,15 +152,16 @@
     const version = params.get("v");
     if (!/^\d{1,7}$/.test(total || "") || !/^\d{1,2}$/.test(version || "")) return null;
     const name = (params.get("name") || "").trim().slice(0, 60);
-    // Links made before the date was added don't have one.
+    // Older links don't have a date or an hourly figure.
+    const hourly = /^\d{1,3}\.\d\d$/.test(params.get("hourly") || "") ? Number(params.get("hourly")) : null;
     const date = isDate(params.get("date")) ? params.get("date") : null;
-    return { name, total: Number(total), date, version: Number(version) };
+    return { name, total: Number(total), hourly, date, version: Number(version) };
   }
 
   root.Obit = {
     MIN_AGE, MAX_AGE, AD_REVENUE, ADULTS, SOCIAL_MINUTES, ADULT_SHARE_OF_REVENUE, INFLATION, REAL_GROWTH,
     REVENUE_PER_USER, YEARS_LEFT, TYPICAL_SCROLL_SHARE, COUNTRIES, yearsLeft, countryShare,
-    AGE_GAP, AGE_AVERAGE, ageFactor, ratePerScrollHour, lifetimeRevenue, deathDate, roundMoney,
+    AGE_GAP, AGE_AVERAGE, ageFactor, ratePerScrollHour, lifetimeRevenue, averagePerHour, deathDate, roundMoney,
     encodeResult, decodeResult,
   };
 })(globalThis);

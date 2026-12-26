@@ -57,14 +57,24 @@ test("every country works at every age", () => {
       assert.ok(O.lifetimeRevenue({ age, screenHours: 1, country, now }) > 0, country + age);
 });
 test("link round trips and holds only output", () => {
-  const result = { name: "Zoë & Bob #1", total: 23900, date: "2072-03-14", version: 2 };
+  const result = { name: "Zoë & Bob #1", total: 23900, hourly: 1.66, date: "2072-03-14", version: 2 };
   const link = O.encodeResult(result);
   assert.deepEqual(O.decodeResult("#" + link), result);
-  assert.deepEqual([...new URLSearchParams(link).keys()], ["name", "total", "date", "v"]);
+  assert.deepEqual([...new URLSearchParams(link).keys()], ["name", "total", "hourly", "date", "v"]);
 });
 test("death date falls in the expected year", () => {
   assert.equal(O.deathDate({ age: 35, now, random: 0 }), "2072-01-01");
   assert.equal(O.deathDate({ age: 35, now, random: 0.9999 }), "2072-12-30");
+});
+test("average per hour times hours scrolled gives the total", () => {
+  const p = { age: 35, screenHours: 5, scrollHours: 2, now };
+  assert.ok(Math.abs(O.averagePerHour(p) * 2 * 365 * (7 + 45.6) - O.lifetimeRevenue(p)) < 0.01);
+  assert.ok(Math.abs(O.averagePerHour({ ...p, scrollHours: 8 }) - O.averagePerHour(p)) < 1e-9);
+  assert.equal(O.averagePerHour({ ...p, scrollHours: 0 }), 0);
+});
+test("missing or bad hourly figures are ignored", () => {
+  for (const h of ["", "&hourly=abc", "&hourly=-1.00", "&hourly=1"])
+    assert.equal(O.decodeResult("#total=5&v=0" + h).hourly, null);
 });
 test("missing or bad dates are ignored", () => {
   for (const d of ["", "&date=2072-02-31", "&date=2072-13-01", "&date=soon"])
@@ -82,6 +92,7 @@ test("sources.html matches the code", () => {
     adultShare: O.ADULT_SHARE_OF_REVENUE, scrollShare: O.TYPICAL_SCROLL_SHARE,
     ageGap: O.AGE_GAP, ageAverage: O.AGE_AVERAGE, "age.21": O.ageFactor(21), "age.45": O.ageFactor(45), "age.70": O.ageFactor(70),
     inflation: O.INFLATION, growth: O.REAL_GROWTH, "example.US": example("US"), "example.DE": example("DE"),
+    "example.hourly": O.averagePerHour({ age: 35, screenHours: 5, now }),
   };
   for (const c of ["CA", "DE", "JP", "BR"]) code["share." + c] = O.countryShare(c);
   for (let y = 2020; y <= 2025; y++) {

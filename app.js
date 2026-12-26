@@ -1,11 +1,27 @@
 (function () {
+  // Each obituary is two sentences: the total, then the hourly pay.
   // Shared links store a position in this list, so only add to the end.
   const OBITUARIES = [
-    (name, money) => `${name} made us ${money} in ad revenue over a lifetime of scrolling, and never once asked for a cut. What a wonderful person.`,
-    (name, money) => `${name} leaves behind friends, family and ${money} in ad revenue. The ad revenue is with us now, in a better place.`,
-    (name, money) => `${name} could have done anything with one precious life, and chose to make us ${money} by watching ads. We are so proud.`,
-    (name, money) => `${name} passed away peacefully, mid-scroll, after making us ${money} in ad revenue. The next video will begin shortly.`,
-    (name, money) => `${name} made us ${money} by watching ads. In lieu of flowers, please keep scrolling.`,
+    [
+      (name, money) => `${name} made us ${money} in ad revenue over a lifetime of scrolling, and never once asked for a cut.`,
+      (hourly) => `That's ${hourly} an hour, and every cent went to someone who deserved it: us.`,
+    ],
+    [
+      (name, money) => `${name} leaves behind friends, family and ${money} in ad revenue, which is with us now, in a better place.`,
+      (hourly) => `At ${hourly} an hour, this was the best employee we never had to pay.`,
+    ],
+    [
+      (name, money) => `${name} could have done anything with one precious life, and chose to make us ${money} by watching ads.`,
+      (hourly) => `The job made us ${hourly} an hour and paid $0, so it must have been love.`,
+    ],
+    [
+      (name, money) => `${name} passed away peacefully, mid-scroll, after making us ${money} in ad revenue.`,
+      (hourly) => `That's ${hourly} for every hour worked, and we're so touched we got to keep all of it.`,
+    ],
+    [
+      (name, money) => `${name} made us ${money} by watching ads, so in lieu of flowers, please keep scrolling.`,
+      (hourly) => `The position is now open: the work is worth ${hourly} an hour, and the pay is $0.`,
+    ],
   ];
   const NO_REVENUE = (name) => `${name} made us $0 in ad revenue. We have no further comment at this time.`;
 
@@ -67,8 +83,10 @@
     }
     const name = result.name || "A valued user";
     const money = "$" + result.total.toLocaleString("en-US");
-    const write = result.total === 0 ? NO_REVENUE : OBITUARIES[result.version % OBITUARIES.length];
-    $("obituary-text").textContent = write(name, money);
+    const [total, pay] = OBITUARIES[result.version % OBITUARIES.length];
+    const sentences = result.total === 0 ? [NO_REVENUE(name)] : [total(name, money)];
+    if (result.total > 0 && result.hourly) sentences.push(pay("$" + result.hourly.toFixed(2)));
+    $("obituary-text").textContent = sentences.join(" ");
     document.title = `${name} | The Daily Feed`;
     if (moveFocus) $("obituary-text").focus();
     window.scrollTo(0, 0);
@@ -86,17 +104,18 @@
     const age = Number(form.age.value);
     const country = form.country.value;
     const now = decimalYear(new Date());
-    const total = Obit.lifetimeRevenue({
+    const person = {
       age,
       screenHours: Number(form.screen.value),
       scrollHours: form.scroll.value === "" ? null : Number(form.scroll.value),
       country,
       now,
-    });
+    };
     const date = Obit.deathDate({ age, country, now, random: Math.random() });
     const link = Obit.encodeResult({
       name: form.name.value.trim(),
-      total: Obit.roundMoney(total),
+      total: Obit.roundMoney(Obit.lifetimeRevenue(person)),
+      hourly: Obit.averagePerHour(person),
       date,
       version: Math.floor(Math.random() * OBITUARIES.length),
     });
