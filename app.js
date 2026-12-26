@@ -51,19 +51,26 @@
 
   let trip = 0;
 
-  // Run the year on the form forward to the given one, then call arrive.
+  const shortDate = (date) => date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+  // Run today's date on the form forward to the given one, then call arrive.
   function travel(to, arrive) {
-    const from = new Date().getFullYear();
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return arrive();
-    const length = 1600;
+    const from = Date.now();
+    const length = 1800;
     const start = performance.now();
     $("go").disabled = true;
+    // The form fades, and the date moves to the middle and grows.
+    const view = $("form-view").getBoundingClientRect();
+    const today = $("today").getBoundingClientRect();
+    $("today").style.setProperty("--middle", `${(view.top + view.bottom - today.top - today.bottom) / 2}px`);
+    $("form-view").classList.add("travelling");
     function step(time) {
       const t = Math.min(Math.max((time - start) / length, 0), 1);
       const eased = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
-      $("year").textContent = Math.round(from + (to - from) * eased);
+      $("today").textContent = shortDate(new Date(from + (to - from) * eased));
       if (t < 1) trip = requestAnimationFrame(step);
-      else trip = setTimeout(arrive, 350);
+      else trip = setTimeout(arrive, 450);
     }
     trip = requestAnimationFrame(step);
   }
@@ -73,8 +80,10 @@
     cancelAnimationFrame(trip);
     clearTimeout(trip);
     $("go").disabled = false;
-    $("year").textContent = new Date().getFullYear();
+    $("form-view").classList.remove("travelling");
+    $("today").textContent = shortDate(new Date());
     document.documentElement.classList.toggle("machine", !result);
+    document.documentElement.classList.toggle("arrive", Boolean(result));
     $("form-view").hidden = Boolean(result);
     $("obituary-view").hidden = !result;
     $("status").textContent = "";
@@ -122,7 +131,7 @@
       date,
       version: Math.floor(Math.random() * OBITUARIES.length),
     });
-    travel(Number(date.slice(0, 4)), () => { location.hash = link; });
+    travel(new Date(date + "T00:00:00"), () => { location.hash = link; });
   });
 
   $("share").addEventListener("click", async () => {

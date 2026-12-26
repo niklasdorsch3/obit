@@ -23,9 +23,13 @@
 
   <main>
     <section id="form-view">
-      <p id="year" aria-hidden="true"></p>
+      <p id="today" aria-hidden="true"></p>
       <h1 id="form-title" tabindex="-1">Read your obituary</h1>
       <form id="form" autocomplete="off">
+        <div class="field">
+          <label for="name">Name <span>optional, shown in shared link</span></label>
+          <input id="name" placeholder="Jane Doe" name="name" type="text" maxlength="60">
+        </div>
         <div class="field">
           <label for="age">Age</label>
           <input id="age" placeholder="0" name="age" type="number" inputmode="numeric" min="13" max="100" step="1" required>
@@ -44,12 +48,8 @@
             <label for="country">Country <span>optional</span></label>
             <select id="country" name="country"></select>
           </div>
-          <div class="field">
-            <label for="name">Name <span>optional, shown in shared link</span></label>
-            <input id="name" placeholder="Jane Doe" name="name" type="text" maxlength="60">
-          </div>
         </details>
-        <button type="submit" id="go">Go</button>
+        <button type="submit" id="go">Go to my obituary</button>
       </form>
       <noscript><p>This page needs JavaScript to write your obituary.</p></noscript>
     </section>
