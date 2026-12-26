@@ -15,19 +15,38 @@
   </header>
 
   <main class="sources">
-    <h1>Where the numbers come from</h1>
-    <p>Every number is listed once below with its source, how to find it there and what's wrong with it. The code is in <a href="https://github.com/niklasdorsch3/obit/blob/main/calc.js">calc.js</a> and <a href="https://github.com/niklasdorsch3/obit/blob/main/countries.js">countries.js</a>. <a href="https://github.com/niklasdorsch3/obit/blob/main/calc.test.js">A test</a> checks that the numbers on this page match the code.</p>
+    <h1>How we got your number</h1>
+    <p class="lead">Every time you scroll, you see ads, and companies pay for you to see them. Your obituary estimates how much they'll pay over your whole life.</p>
+    <p class="formula">hours you scroll × what an hour is worth × years you scroll</p>
 
-    <h2>In plain words</h2>
-    <p>Take a 35-year-old in the US who spends 5 hours a day on their phone.</p>
-    <ol>
-      <li><b>How much they scroll.</b> About a third of phone time goes to social media, so 1.64 hours a day, or 599 hours a year.</li>
-      <li><b>What an hour is worth.</b> In 2025, advertisers spent about 72 cents for each hour US adults scrolled. We raise that 3% a year.</li>
-      <li><b>How old they are.</b> Advertisers pay more to reach older people. An hour counts for 72% of the average at age 21, and 128% from age 70.</li>
-      <li><b>How long they live.</b> A 35-year-old has 45.6 more years on average.</li>
-      <li><b>Add it up.</b> $1,874 from 2020 to 2026, plus $50,368 from 2027 until they die, is $52,242. The obituary says $52,200.</li>
-    </ol>
-    <p>It's an estimate. The number we're least sure of is how much ad prices will grow (S7), because most of the total comes from the future.</p>
+    <dl class="basics">
+      <dt>Hours you scroll</dt>
+      <dd>You tell us, or we assume it's a third of your phone time, which is typical.</dd>
+      <dt>What an hour is worth</dt>
+      <dd>About 72 cents in the US in 2025. That's all the money spent on social media ads for adults, divided by all the hours adults spent on social media. It's more if you're older, less outside the US and Canada, and it goes up about 3% a year.</dd>
+      <dt>Years you scroll</dt>
+      <dd>We count from 2020, or from when you turned 13, until the age people your age in your country live to on average.</dd>
+    </dl>
+
+    <h2>An example</h2>
+    <p>A 35-year-old in the US is on their phone 5 hours a day. We assume about 1.6 of those hours are scrolling. They made $1,874 from 2020 to 2026, and will make $50,368 more over the next 46 years. That adds up to $52,242.</p>
+    <p>Their obituary rounds it to <b>$52,200</b>.</p>
+
+    <h2>How sure are we?</h2>
+    <p>It's a rough estimate. The ad money, population and life expectancy come from published reports. The biggest guess is the future, where most of the total comes from: nobody knows what ads will cost in 40 years, or how much you'll scroll.</p>
+
+    <h2>Who the numbers come from</h2>
+    <ul>
+      <li><b>Ad money:</b> the Interactive Advertising Bureau and PwC (<a href="#s1">S1</a>)</li>
+      <li><b>Time spent scrolling:</b> eMarketer and Nielsen (<a href="#s4">S4</a>, <a href="#s5">S5</a>)</li>
+      <li><b>Population:</b> the US Census Bureau (<a href="#s3">S3</a>)</li>
+      <li><b>Life expectancy:</b> the CDC and the United Nations (<a href="#s8">S8</a>)</li>
+      <li><b>Differences by country:</b> Meta (<a href="#s9">S9</a>)</li>
+      <li><b>Differences by age:</b> a study in the American Economic Review (<a href="#s10">S10</a>)</li>
+    </ul>
+
+    <h2 class="part" id="details">The details</h2>
+    <p>This part is for checking our work. It has the exact formula, then every number with its source, how to find it there and what's wrong with it. The code is in <a href="https://github.com/niklasdorsch3/obit/blob/main/calc.js">calc.js</a> and <a href="https://github.com/niklasdorsch3/obit/blob/main/countries.js">countries.js</a>, and <a href="https://github.com/niklasdorsch3/obit/blob/main/calc.test.js">a test</a> checks that this page matches it.</p>
 
     <h2>Exact formula</h2>
     <ol>
@@ -55,7 +74,7 @@
     </div>
     <p class="note">* Estimated: a straight line between 2021 and 2025.</p>
 
-    <h2>Worked example</h2>
+    <h2>The example, step by step</h2>
     <p>Age 35, 5 hours of phone screen time, scrolling left blank, calculated at the start of 2027. For the United States, <a href="example.csv">every year is in this file (CSV)</a>, which opens in any spreadsheet.</p>
     <div class="table">
       <table>
@@ -67,7 +86,7 @@
       </table>
     </div>
 
-    <h2>Sources</h2>
+    <h2>Every source</h2>
     <p>Each one has a status. <b>Quoted</b>: the number is in the source. <b>Calculated</b>: we worked it out from numbers in the source, and the steps are shown. <b>Estimated</b> or <b>assumed</b>: no source gives it, so we chose it and say why.</p>
     <section class="source" id="s1">
       <h3>S1. Social media ad revenue, US</h3>
