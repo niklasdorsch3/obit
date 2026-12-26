@@ -28,6 +28,14 @@
   // 87 social minutes, 35 of every 45 on a phone, out of 206 phone minutes.
   const TYPICAL_SCROLL_SHARE = (87 * (35 / 45)) / 206;
 
+  // Ads cost more to show to older people. AGE_GAP is the log price gap between the
+  // youngest group (18 to 24, midpoint 21) and the oldest (65 and over, taken as 70).
+  const AGE_GAP = 0.57;
+  const YOUNGEST = 21;
+  const OLDEST = 70;
+  // The average over US adults in 2025, so that an average adult comes out at 1.
+  const AGE_AVERAGE = 1.384;
+
   // Meta's revenue per Facebook user in 2023, in dollars: the four quarters added up.
   const REVENUE_PER_USER = { us_canada: 226.93, europe: 75.57, asia_pacific: 20.04, rest: 15.83 };
 
@@ -63,6 +71,12 @@
     return REVENUE_PER_USER[COUNTRIES[country][0]] / REVENUE_PER_USER.us_canada;
   }
 
+  // How much an ad shown at this age is worth compared with the average adult.
+  function ageFactor(age) {
+    const place = (Math.min(Math.max(age, YOUNGEST), OLDEST) - YOUNGEST) / (OLDEST - YOUNGEST);
+    return Math.exp(AGE_GAP * place) / AGE_AVERAGE;
+  }
+
   // US ad dollars per hour of scrolling. Years after LAST grow from LAST's rate.
   function ratePerScrollHour(year) {
     const y = Math.min(year, LAST);
@@ -79,8 +93,10 @@
 
     let total = 0;
     for (let year = Math.floor(start); year < end; year++) {
-      const portion = Math.min(end, year + 1) - Math.max(start, year);
-      total += portion * hours * 365 * ratePerScrollHour(year);
+      const from = Math.max(start, year);
+      const to = Math.min(end, year + 1);
+      const ageThen = age + (from + to) / 2 - now;
+      total += (to - from) * hours * 365 * ratePerScrollHour(year) * ageFactor(ageThen);
     }
     return total * countryShare(country);
   }
@@ -128,7 +144,8 @@
 
   root.Obit = {
     MIN_AGE, MAX_AGE, AD_REVENUE, ADULTS, SOCIAL_MINUTES, ADULT_SHARE_OF_REVENUE, INFLATION, REAL_GROWTH,
-    REVENUE_PER_USER, YEARS_LEFT, TYPICAL_SCROLL_SHARE, COUNTRIES, yearsLeft, countryShare, ratePerScrollHour, lifetimeRevenue, deathDate, roundMoney,
+    REVENUE_PER_USER, YEARS_LEFT, TYPICAL_SCROLL_SHARE, COUNTRIES, yearsLeft, countryShare,
+    AGE_GAP, AGE_AVERAGE, ageFactor, ratePerScrollHour, lifetimeRevenue, deathDate, roundMoney,
     encodeResult, decodeResult,
   };
 })(globalThis);

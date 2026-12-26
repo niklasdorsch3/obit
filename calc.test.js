@@ -14,15 +14,15 @@ test("rate grows by 2% inflation and 1% real growth after 2025", () => {
 });
 test("total matches a hand calculation", () => {
   let expected = 0;
-  for (let y = 2020; y < 2072; y++) expected += O.ratePerScrollHour(y);
-  expected = (expected + 0.6 * O.ratePerScrollHour(2072)) * 2 * 365;
+  for (let y = 2020; y < 2072; y++) expected += O.ratePerScrollHour(y) * O.ageFactor(35 + y + 0.5 - now);
+  expected = (expected + 0.6 * O.ratePerScrollHour(2072) * O.ageFactor(80.3)) * 2 * 365;
   const got = O.lifetimeRevenue({ age: 35, screenHours: 5, scrollHours: 2, now });
   assert.ok(Math.abs(got - expected) < 0.01);
 });
 test("scrolling starts at 13", () => {
   const got = O.lifetimeRevenue({ age: 13, screenHours: 1, scrollHours: 1, now });
-  let rates = 0.6 * O.ratePerScrollHour(2093);
-  for (let y = 2027; y < 2093; y++) rates += O.ratePerScrollHour(y);
+  let rates = 0.6 * O.ratePerScrollHour(2093) * O.ageFactor(79.3);
+  for (let y = 2027; y < 2093; y++) rates += O.ratePerScrollHour(y) * O.ageFactor(13.5 + y - now);
   assert.ok(Math.abs(got - 365 * rates) < 0.01);
 });
 test("blank scrolling uses the typical share, and zero gives zero", () => {
@@ -35,6 +35,12 @@ test("every allowed age works", () => {
   assert.equal(O.YEARS_LEFT.length, 101);
   for (let age = O.MIN_AGE; age <= O.MAX_AGE; age++)
     assert.ok(O.lifetimeRevenue({ age, screenHours: 24, now }) > 0);
+});
+test("older people's scrolling is worth more", () => {
+  assert.ok(Math.abs(O.ageFactor(70) / O.ageFactor(21) - Math.exp(0.57)) < 1e-9);
+  assert.equal(O.ageFactor(13), O.ageFactor(21));
+  assert.equal(O.ageFactor(100), O.ageFactor(70));
+  assert.ok(O.ageFactor(46) < 1 && O.ageFactor(50) > 1);
 });
 test("country changes the total and the life expectancy", () => {
   const p = { age: 35, screenHours: 5, now };
@@ -74,6 +80,7 @@ test("sources.html matches the code", () => {
   const example = (country) => O.lifetimeRevenue({ age: 35, screenHours: 5, country, now });
   const code = {
     adultShare: O.ADULT_SHARE_OF_REVENUE, scrollShare: O.TYPICAL_SCROLL_SHARE,
+    ageGap: O.AGE_GAP, ageAverage: O.AGE_AVERAGE, "age.21": O.ageFactor(21), "age.45": O.ageFactor(45), "age.70": O.ageFactor(70),
     inflation: O.INFLATION, growth: O.REAL_GROWTH, "example.US": example("US"), "example.DE": example("DE"),
   };
   for (const c of ["CA", "DE", "JP", "BR"]) code["share." + c] = O.countryShare(c);
