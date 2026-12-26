@@ -28,7 +28,10 @@
   // 87 social minutes, 35 of every 45 on a phone, out of 206 phone minutes.
   const TYPICAL_SCROLL_SHARE = (87 * (35 / 45)) / 206;
 
-  // Years of life left at each age from 0 to 100 (CDC, 2024).
+  // Meta's revenue per Facebook user in 2023, in dollars: the four quarters added up.
+  const REVENUE_PER_USER = { us_canada: 226.93, europe: 75.57, asia_pacific: 20.04, rest: 15.83 };
+
+  // Years of life left in the US at each age from 0 to 100 (CDC, 2024).
   const YEARS_LEFT = [
     79.0, 78.4, 77.4, 76.5, 75.5, 74.5, 73.5, 72.5, 71.5, 70.5,
     69.5, 68.5, 67.5, 66.6, 65.6, 64.6, 63.6, 62.6, 61.7, 60.7,
@@ -43,7 +46,24 @@
     2.2,
   ];
 
-  // Ad dollars per hour of scrolling. Years after LAST grow from LAST's rate.
+  const COUNTRIES = root.OBIT_COUNTRIES;
+
+  // The US uses the CDC table. Other countries use the UN's, which has every fifth age.
+  function yearsLeft(age, country = "US") {
+    if (country === "US") return YEARS_LEFT[Math.floor(age)];
+    const table = COUNTRIES[country][1];
+    const place = (Math.floor(age) - 10) / 5;
+    const low = Math.floor(place);
+    const high = Math.min(low + 1, table.length - 1);
+    return table[low] + (table[high] - table[low]) * (place - low);
+  }
+
+  // How much ad revenue a person brings in compared with someone in the US.
+  function countryShare(country = "US") {
+    return REVENUE_PER_USER[COUNTRIES[country][0]] / REVENUE_PER_USER.us_canada;
+  }
+
+  // US ad dollars per hour of scrolling. Years after LAST grow from LAST's rate.
   function ratePerScrollHour(year) {
     const y = Math.min(year, LAST);
     const hours = ADULTS[y] * (SOCIAL_MINUTES[y] / 60) * 365;
@@ -51,10 +71,10 @@
     return ((AD_REVENUE[y] * ADULT_SHARE_OF_REVENUE) / hours) * growth;
   }
 
-  // scrollHours is optional. now is a decimal year, such as 2026.5.
-  function lifetimeRevenue({ age, screenHours, scrollHours, now }) {
+  // scrollHours and country are optional. now is a decimal year, such as 2026.5.
+  function lifetimeRevenue({ age, screenHours, scrollHours, country, now }) {
     const start = Math.max(START_YEAR, now - (age - MIN_AGE));
-    const end = now + YEARS_LEFT[Math.floor(age)];
+    const end = now + yearsLeft(age, country);
     const hours = scrollHours == null ? screenHours * TYPICAL_SCROLL_SHARE : scrollHours;
 
     let total = 0;
@@ -62,13 +82,13 @@
       const portion = Math.min(end, year + 1) - Math.max(start, year);
       total += portion * hours * 365 * ratePerScrollHour(year);
     }
-    return total;
+    return total * countryShare(country);
   }
 
   // A day in the year the reader is expected to die, as YYYY-MM-DD.
   // random is a number from 0 up to 1 that picks the day.
-  function deathDate({ age, now, random }) {
-    const year = Math.floor(now + YEARS_LEFT[Math.floor(age)]);
+  function deathDate({ age, country, now, random }) {
+    const year = Math.floor(now + yearsLeft(age, country));
     const day = new Date(Date.UTC(year, 0, 1 + Math.floor(random * 365)));
     return day.toISOString().slice(0, 10);
   }
@@ -107,7 +127,8 @@
   }
 
   root.Obit = {
-    MIN_AGE, MAX_AGE, YEARS_LEFT, TYPICAL_SCROLL_SHARE, ratePerScrollHour, lifetimeRevenue, deathDate, roundMoney,
+    MIN_AGE, MAX_AGE, AD_REVENUE, ADULTS, SOCIAL_MINUTES, ADULT_SHARE_OF_REVENUE, INFLATION, REAL_GROWTH,
+    REVENUE_PER_USER, YEARS_LEFT, TYPICAL_SCROLL_SHARE, COUNTRIES, yearsLeft, countryShare, ratePerScrollHour, lifetimeRevenue, deathDate, roundMoney,
     encodeResult, decodeResult,
   };
 })(globalThis);

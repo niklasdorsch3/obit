@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sources | The Daily Feed</title>
-  <meta name="description" content="Where the numbers in your obituary come from.">
+  <meta name="description" content="Every number behind the obituaries, with its source, calculation and weaknesses.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -16,60 +16,160 @@
 
   <main class="sources">
     <h1>Where the numbers come from</h1>
-    <p>For each year of your life from 2020, or from age 13 if that's later:</p>
-    <p class="formula">hours you scroll a day × 365 × ad revenue per hour of scrolling</p>
-    <p>Ad revenue per hour is US social media ad revenue from adults, divided by all the hours US adults spend on social media. For 2025 that's about 72 cents. After 2025 it goes up about 3% a year: 2% for inflation and 1% for growth.</p>
+    <p>Every number is listed once below with its source, how to find it there and what's wrong with it. The code is in <a href="https://github.com/niklasdorsch3/obit/blob/main/calc.js">calc.js</a> and <a href="https://github.com/niklasdorsch3/obit/blob/main/countries.js">countries.js</a>. <a href="https://github.com/niklasdorsch3/obit/blob/main/calc.test.js">A test</a> checks that the numbers on this page match the code.</p>
 
-    <h2>Ad revenue per hour</h2>
+    <h2>Formula</h2>
+    <ol>
+      <li><b>Hours scrolled a day</b> = the scrolling hours entered. If blank, phone screen time × typical scrolling share (<a href="#s5">S5</a>).</li>
+      <li><b>US ad revenue per hour, 2020 to 2025</b> = social media ad revenue (<a href="#s1">S1</a>) × adult share (<a href="#s2">S2</a>) ÷ (adults (<a href="#s3">S3</a>) × minutes a day (<a href="#s4">S4</a>) ÷ 60 × 365).</li>
+      <li><b>US ad revenue per hour after 2025</b> = the 2025 figure × ((1 + inflation (<a href="#s6">S6</a>)) × (1 + growth (<a href="#s7">S7</a>))) for each year since.</li>
+      <li><b>First year</b> = 2020, or the year the person turned 13 if that's later. <b>Last year</b> = now + years left to live (<a href="#s8">S8</a>).</li>
+      <li><b>Total</b> = hours scrolled a day × 365 × ad revenue per hour, added up from first year to last, × country (<a href="#s9">S9</a>). Part years count in proportion.</li>
+      <li><b>Rounding</b>: to the nearest $100, or the nearest $10 under $1,000.</li>
+    </ol>
+
+    <h2>Ad revenue per hour, US</h2>
     <div class="table">
       <table>
-        <thead><tr><th scope="col">Year</th><th scope="col">Social media ad revenue</th><th scope="col">US adults</th><th scope="col">Social media per adult, per day</th><th scope="col">Per hour</th></tr></thead>
+        <thead><tr><th scope="col">Year</th><th scope="col">Ad revenue (S1)</th><th scope="col">Adults (S3)</th><th scope="col">Minutes a day (S4)</th><th scope="col">Per hour</th></tr></thead>
         <tbody>
-          <tr><th scope="row">2020</th><td>$41.5B</td><td>257.9M</td><td>1h 5m</td><td>$0.35</td></tr>
-          <tr><th scope="row">2021</th><td>$57.7B</td><td>259.1M</td><td>1h 5m</td><td>$0.49</td></tr>
-          <tr><th scope="row">2022</th><td>$59.7B</td><td>261.2M</td><td>1h 11m*</td><td>$0.46</td></tr>
-          <tr><th scope="row">2023</th><td>$64.9B</td><td>264.1M</td><td>1h 16m*</td><td>$0.46</td></tr>
-          <tr><th scope="row">2024</th><td>$88.7B</td><td>267.5M</td><td>1h 22m*</td><td>$0.58</td></tr>
-          <tr><th scope="row">2025</th><td>$117.7B</td><td>269.8M</td><td>1h 27m</td><td>$0.72</td></tr>
+          <tr><th scope="row">2020</th><td><data data-check="revenue.2020" value="41500000000">$41.5B</data></td><td><data data-check="adults.2020" value="257918157">257,918,157</data></td><td><data data-check="minutes.2020" value="65">65</data></td><td><data data-check="rate.2020" value="0.354">$0.3540</data></td></tr>
+          <tr><th scope="row">2021</th><td><data data-check="revenue.2021" value="57700000000">$57.7B</data></td><td><data data-check="adults.2021" value="259079175">259,079,175</data></td><td><data data-check="minutes.2021" value="65">65</data></td><td><data data-check="rate.2021" value="0.49">$0.4900</data></td></tr>
+          <tr><th scope="row">2022</th><td><data data-check="revenue.2022" value="59700000000">$59.7B</data></td><td><data data-check="adults.2022" value="261211607">261,211,607</data></td><td><data data-check="minutes.2022" value="70.5">70.5</data>*</td><td><data data-check="rate.2022" value="0.4636">$0.4636</data></td></tr>
+          <tr><th scope="row">2023</th><td><data data-check="revenue.2023" value="64900000000">$64.9B</data></td><td><data data-check="adults.2023" value="264101921">264,101,921</data></td><td><data data-check="minutes.2023" value="76">76</data>*</td><td><data data-check="rate.2023" value="0.4624">$0.4624</data></td></tr>
+          <tr><th scope="row">2024</th><td><data data-check="revenue.2024" value="88700000000">$88.7B</data></td><td><data data-check="adults.2024" value="267454918">267,454,918</data></td><td><data data-check="minutes.2024" value="81.5">81.5</data>*</td><td><data data-check="rate.2024" value="0.582">$0.5820</data></td></tr>
+          <tr><th scope="row">2025</th><td><data data-check="revenue.2025" value="117700000000">$117.7B</data></td><td><data data-check="adults.2025" value="269763509">269,763,509</data></td><td><data data-check="minutes.2025" value="87">87</data></td><td><data data-check="rate.2025" value="0.7172">$0.7172</data></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">* We found no public figure, so this is a straight line between 2021 and 2025.</p>
+    <p class="note">* Estimated: a straight line between 2021 and 2025.</p>
+
+    <h2>Worked example</h2>
+    <p>Age 35, 5 hours of phone screen time, scrolling left blank, calculated at the start of 2027.</p>
+    <div class="table">
+      <table>
+        <thead><tr><th scope="col">Country</th><th scope="col">Hours a day</th><th scope="col">Years left</th><th scope="col">Country (S9)</th><th scope="col">2020 to 2026</th><th scope="col">2027 on</th><th scope="col">Total</th><th scope="col">Shown</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">United States</th><td>1.6424</td><td>45.6</td><td>1.0000</td><td>$2,283</td><td>$43,575</td><td><data data-check="example.US" value="45858.05">$45,858.05</data></td><td>$45,900</td></tr>
+          <tr><th scope="row">Germany</th><td>1.6424</td><td>47.2</td><td>0.3330</td><td>$760</td><td>$15,463</td><td><data data-check="example.DE" value="16223.31">$16,223.31</data></td><td>$16,200</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2>Sources</h2>
-    <dl>
-      <dt>Social media ad revenue</dt>
-      <dd>IAB/PwC Internet Advertising Revenue Reports: <a href="https://iab.com/wp-content/uploads/2025/04/IAB_PwC-Internet-Ad-Revenue-Report-Full-Year-2024.pdf">2020 to 2024, page 21</a>, and <a href="https://www.iab.com/news/digital-ad-revenue-climbs-to-nearly-300b-as-iab-celebrates-30-year-anniversary/">2025</a>.</dd>
+    <section class="source" id="s1">
+      <h3>S1. Social media ad revenue, US</h3>
+      <dl>
+        <dt>Status</dt><dd>Quoted</dd>
+        <dt>In the code</dt><dd><code>AD_REVENUE</code></dd>
+        <dt>Value</dt><dd>See the table above, in dollars for the full year.</dd>
+        <dt>Source</dt><dd><a href="https://iab.com/wp-content/uploads/2025/04/IAB_PwC-Internet-Ad-Revenue-Report-Full-Year-2024.pdf">IAB/PwC full-year 2024 report (PDF)</a> for 2020 to 2024. <a href="https://iabhongkong.com/sites/default/files/2026-04/IAB_PwC_Internet_Ad_Revenue_Report_Full_Year_2025_April_2026.pdf">IAB/PwC full-year 2025 report (PDF)</a> for 2025, with <a href="https://www.iab.com/news/digital-ad-revenue-climbs-to-nearly-300b-as-iab-celebrates-30-year-anniversary/">IAB's announcement</a>.</dd>
+        <dt>Where to look</dt><dd>2024 report, page 21: a chart of first and second half revenue. Add the two halves, such as $17.3B + $24.2B for 2020. 2025 report, page 26.</dd>
+        <dt>It says</dt><dd>2025: "reached $117.7 billion in 2025, increasing $29.0 billion year over year (32.6%)".</dd>
+        <dt>Weakness</dt><dd>The 2024 report's text says $88.8B but its halves add up to $88.7B. We use $88.7B. IAB doesn't say whether YouTube is included. S4 leaves YouTube out, so if IAB includes it, our totals are too high.</dd>
+      </dl>
+    </section>
+    <section class="source" id="s2">
+      <h3>S2. Revenue from under-18s</h3>
+      <dl>
+        <dt>Status</dt><dd>Calculated from a source</dd>
+        <dt>In the code</dt><dd><code>ADULT_SHARE_OF_REVENUE</code> = <data data-check="adultShare" value="0.87">0.87</data></dd>
+        <dt>Value</dt><dd>13% comes from under-18s, so 87% is from adults. Used for every year.</dd>
+        <dt>Source</dt><dd><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0295337">Raffoul et al., PLOS ONE, 2023</a> and its <a href="https://journals.plos.org/plosone/article/file?type=supplementary&amp;id=10.1371/journal.pone.0295337.s002">S2 Table (Word file)</a>.</dd>
+        <dt>Where to look</dt><dd>Abstract and Results for revenue from under-18s. S2 Table for each platform's total.</dd>
+        <dt>It says</dt><dd>"the 2022 annual advertising revenue from youth users ages 0–17 years is nearly $11 billion". YouTube's part is $959.1 million (ages 0 to 12) and $1.2 billion (ages 13 to 17).</dd>
+        <dt>Calculation</dt><dd>Under-18s without YouTube: $11B − $0.96B − $1.2B = $8.84B. All ages without YouTube: 25.75 + 29.79 + 2.72 + 5.96 + 3.01 = $67.23B. 8.84 ÷ 67.23 = 13.1%.</dd>
+        <dt>Weakness</dt><dd>The study is a model of 2022, not a measurement, and "nearly $11 billion" is rounded.</dd>
+      </dl>
+    </section>
+    <section class="source" id="s3">
+      <h3>S3. US adults</h3>
+      <dl>
+        <dt>Status</dt><dd>Calculated from a source</dd>
+        <dt>In the code</dt><dd><code>ADULTS</code></dd>
+        <dt>Value</dt><dd>See the table above. Residents aged 18 and over on July 1.</dd>
+        <dt>Source</dt><dd><a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/national/asrh/nc-est2025-agesex-res.csv">Census Bureau, Vintage 2025 estimates (CSV)</a>.</dd>
+        <dt>Where to look</dt><dd>Rows where SEX is 0 and AGE is 18 to 100. Leave out AGE 999, which is the total.</dd>
+        <dt>Calculation</dt><dd>Add up each POPESTIMATE column over those rows.</dd>
+      </dl>
+    </section>
+    <section class="source" id="s4">
+      <h3>S4. Time on social media, US adults</h3>
+      <dl>
+        <dt>Status</dt><dd>Quoted for 2020, 2021 and 2025. Estimated for 2022 to 2024</dd>
+        <dt>In the code</dt><dd><code>SOCIAL_MINUTES</code></dd>
+        <dt>Value</dt><dd>Minutes a day, averaged over all adults. See the table above.</dd>
+        <dt>Source</dt><dd>eMarketer: <a href="https://www.emarketer.com/content/us-adults-added-1-hour-of-digital-time-2020">2020</a>, <a href="https://www.emarketer.com/content/politics-didnt-make-people-spend-less-time-on-social">2021</a>, <a href="https://www.emarketer.com/content/consumers-overwhelmingly-use-social-media-keep-up-with-times">2025</a> and <a href="https://www.emarketer.com/content/time-spent-with-social-video-2024">what the figures leave out</a>.</dd>
+        <dt>It says</dt><dd>2020: "1:05, up from 56 minutes in 2019". 2021: "We expect that in 2021, US adults will spend 1:05 on social per day". 2025: "The average US consumer will spend one hour and 27 minutes (1:27) a day with social networks, per our January forecast." Left out: "exclude YouTube and consumers under age 18".</dd>
+        <dt>Calculation</dt><dd>2022 to 2024 are a straight line from 65 to 87 minutes: 5.5 more each year.</dd>
+        <dt>Weakness</dt><dd>2021 and 2025 are forecasts. The 2025 page, published in March 2025, doesn't name the year or say "adults". We inferred both.</dd>
+      </dl>
+    </section>
+    <section class="source" id="s5">
+      <h3>S5. Typical scrolling share</h3>
+      <dl>
+        <dt>Status</dt><dd>Calculated from sources</dd>
+        <dt>In the code</dt><dd><code>TYPICAL_SCROLL_SHARE</code> = <data data-check="scrollShare" value="0.3285">0.3285</data></dd>
+        <dt>Value</dt><dd>33% of phone screen time. Used only when the scrolling field is blank.</dd>
+        <dt>Source</dt><dd><a href="https://s3.amazonaws.com/media.mediapost.com/uploads/NielsenQ3TotalAudienceReport.pdf">Nielsen Total Audience Report, Q3 2018 (PDF)</a> and <a href="https://www.emarketer.com/content/connected-tv-poised-gain-us-viewership-advertiser-interest">eMarketer, July 2022</a>.</dd>
+        <dt>Where to look</dt><dd>Nielsen PDF page 4, the chart row for Q3 2018: computer 0:04, smartphone 0:35, tablet 0:06, total 0:45.</dd>
+        <dt>It says</dt><dd>eMarketer: "three hours and 19 minutes this year, up 8 minutes from 2021" and "We predict it will increase an additional 7 minutes in 2023."</dd>
+        <dt>Calculation</dt><dd>Phone time: 3h 19m + 7m = 206 minutes. Social media on a phone: 87 minutes (S4) × 35 ÷ 45 = 67.7 minutes. 67.7 ÷ 206 = 32.8%.</dd>
+        <dt>Weakness</dt><dd>It mixes 2018, 2023 and 2025 figures. We found no newer ones we could trace to their source. The same share is used in every country.</dd>
+      </dl>
+    </section>
+    <section class="source" id="s6">
+      <h3>S6. Inflation</h3>
+      <dl>
+        <dt>Status</dt><dd>Quoted target, assumed to hold</dd>
+        <dt>In the code</dt><dd><code>INFLATION</code> = <data data-check="inflation" value="0.02">0.02</data></dd>
+        <dt>Value</dt><dd>2% a year after 2025.</dd>
+        <dt>Source</dt><dd><a href="https://www.federalreserve.gov/faqs/economy_14400.htm">Federal Reserve</a>, its long-run target.</dd>
+      </dl>
+    </section>
+    <section class="source" id="s7">
+      <h3>S7. Growth on top of inflation</h3>
+      <dl>
+        <dt>Status</dt><dd>Assumed</dd>
+        <dt>In the code</dt><dd><code>REAL_GROWTH</code> = <data data-check="growth" value="0.01">0.01</data></dd>
+        <dt>Value</dt><dd>1% a year after 2025.</dd>
+        <dt>Source</dt><dd>No source gives this number. For comparison: <a href="https://www.pgpf.org/article/national-debt-projected-to-hit-175-gdp-interest-totals-99-trillion/">Congressional Budget Office projections, reported by the Peterson Foundation</a>.</dd>
+        <dt>It says</dt><dd>"Over that 30-year horizon, real GDP growth is expected to average 1.7 percent."</dd>
+        <dt>Weakness</dt><dd>We chose a rate below that on purpose. Social media ad revenue grew 32.6% in 2025 (S1).</dd>
+      </dl>
+    </section>
+    <section class="source" id="s8">
+      <h3>S8. Years left to live</h3>
+      <dl>
+        <dt>Status</dt><dd>Quoted. Ages between the UN's five-year steps are estimated</dd>
+        <dt>In the code</dt><dd><code>YEARS_LEFT</code> for the US, <code>countries.js</code> for everywhere else</dd>
+        <dt>Source</dt><dd>US: <a href="https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/75-05/Table01.xlsx">CDC, United States Life Tables, 2024, Table 1 (spreadsheet)</a>. Other countries: <a href="https://population.un.org/wpp/">UN World Population Prospects 2024</a>, <a href="https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Life_Table_Abridged_Medium_2024-2100.csv.gz">abridged life table (149 MB CSV)</a>.</dd>
+        <dt>Where to look</dt><dd>CDC: the column "Expectation of life at age x". UN: the column ex, in rows where LocTypeID is 4, Time is 2024 and Sex is Total.</dd>
+        <dt>Calculation</dt><dd>Both are rounded to one decimal place. <a href="https://github.com/niklasdorsch3/obit/blob/main/tools/countries.py">tools/countries.py</a> rebuilds <code>countries.js</code> from the UN file.</dd>
+        <dt>Weakness</dt><dd>These tables use death rates from one year. They don't assume people will live longer in future.</dd>
+      </dl>
+    </section>
+    <section class="source" id="s9">
+      <h3>S9. Country</h3>
+      <dl>
+        <dt>Status</dt><dd>Calculated from a source</dd>
+        <dt>In the code</dt><dd><code>REVENUE_PER_USER</code>, <code>countryShare</code></dd>
+        <dt>Value</dt><dd>Compared with the US: US and Canada <data data-check="share.CA" value="1">1</data>, Europe <data data-check="share.DE" value="0.333">0.3330</data>, Asia-Pacific <data data-check="share.JP" value="0.0883">0.0883</data>, rest of world <data data-check="share.BR" value="0.0698">0.0698</data>.</dd>
+        <dt>Source</dt><dd><a href="https://s21.q4cdn.com/399680738/files/doc_financials/2023/q4/Earnings-Presentation-Q4-2023.pdf">Meta, Q4 2023 earnings presentation (PDF)</a>, the last one with revenue per user by region. Region definitions: <a href="https://s21.q4cdn.com/399680738/files/doc_financials/2022/ar/Meta-12-31-2022-10K-ARS.pdf">Meta 2022 annual report (PDF)</a>.</dd>
+        <dt>Where to look</dt><dd>PDF page 15, "Facebook Average Revenue per User (ARPU)", Q1'23 to Q4'23.</dd>
+        <dt>It says</dt><dd>Regions: "Europe includes Russia and Turkey, and Rest of World includes Africa, Latin America, and the Middle East."</dd>
+        <dt>Calculation</dt><dd>US and Canada: 48.85 + 53.53 + 56.11 + 68.44 = $226.93. Europe: 15.51 + 17.88 + 19.04 + 23.14 = $75.57. Asia-Pacific: 4.52 + 4.88 + 5.12 + 5.52 = $20.04. Rest of world: 3.35 + 3.76 + 4.22 + 4.50 = $15.83. Each is divided by $226.93.</dd>
+        <dt>Weakness</dt><dd>Every country in a region gets the region's average, so rich countries in poorer regions, such as Japan, Australia and Israel, come out too low. It covers Facebook only and is per user, not per hour, so it assumes people everywhere scroll for the same time. Where Meta doesn't place a country, we follow the UN's regions.</dd>
+      </dl>
+    </section>
 
-      <dt>Ad revenue from under-18s, about 13%, which we take out</dt>
-      <dd>Our calculation from <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0295337">Raffoul et al., PLOS ONE, 2023</a>, leaving out YouTube. The study models 2022, and we use the same share for every year.</dd>
-
-      <dt>Inflation, 2% a year after 2025</dt>
-      <dd>The Federal Reserve's <a href="https://www.federalreserve.gov/faqs/economy_14400.htm">long-run inflation target</a>.</dd>
-
-      <dt>Growth, 1% a year after 2025, on top of inflation</dt>
-      <dd>Our assumption. It's below the 1.7% a year the Congressional Budget Office projects for the whole US economy over 30 years, <a href="https://www.pgpf.org/article/national-debt-projected-to-hit-175-gdp-interest-totals-99-trillion/">as reported by the Peterson Foundation</a>. Social media ad revenue grew 32.6% in 2025.</dd>
-
-      <dt>US adults</dt>
-      <dd>US Census Bureau, <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/national/asrh/nc-est2025-agesex-res.csv">Vintage 2025 population estimates (CSV)</a>, ages 18 and over.</dd>
-
-      <dt>Time on social media</dt>
-      <dd>eMarketer: <a href="https://www.emarketer.com/content/us-adults-added-1-hour-of-digital-time-2020">2020</a>, <a href="https://www.emarketer.com/content/politics-didnt-make-people-spend-less-time-on-social">2021 forecast</a> and <a href="https://www.emarketer.com/content/consumers-overwhelmingly-use-social-media-keep-up-with-times">2025 forecast</a>. The last page, from March 2025, doesn't name the year or say "adults", so we're inferring both. eMarketer's social media figures <a href="https://www.emarketer.com/content/time-spent-with-social-video-2024">leave out YouTube</a>.</dd>
-
-      <dt>Typical scrolling, 33% of phone time, if you leave that field blank</dt>
-      <dd>1h 27m of social media, of which <a href="https://s3.amazonaws.com/media.mediapost.com/uploads/NielsenQ3TotalAudienceReport.pdf">78% is on a phone (Nielsen, 2018)</a>, divided by <a href="https://www.emarketer.com/content/connected-tv-poised-gain-us-viewership-advertiser-interest">3h 26m of phone time (eMarketer forecast for 2023)</a>. These were the newest figures we could trace to their source.</dd>
-
-      <dt>Life expectancy at your age</dt>
-      <dd>CDC, <a href="https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/75-05/Table01.xlsx">United States Life Tables, 2024, Table 1 (spreadsheet)</a>.</dd>
-    </dl>
-
-    <h2>What we assume</h2>
+    <h2>Other assumptions</h2>
     <ul>
-      <li>You live in the US.</li>
-      <li>You scroll the same amount every day for life, starting no earlier than 2020.</li>
-      <li>Growth and inflation stay steady for the rest of your life. The total adds up each year's dollars as they're earned, so it isn't in today's dollars.</li>
-      <li>Your scrolling is worth the average. Real ad prices vary with who you are and what you buy.</li>
-      <li>IAB doesn't say whether its social media figure includes YouTube. If it does, our figure per hour is too high.</li>
+      <li>A person scrolls the same amount every day for life, and nobody scrolls before 2020 or age 13.</li>
+      <li>Apart from country, everyone's scrolling is worth the average. Real ad prices vary with who you are and what you buy.</li>
+      <li>Totals add up each year's dollars as they're earned, so they aren't in today's dollars.</li>
+      <li>Inflation and growth are the same in every country.</li>
+      <li>The newspaper's date is a random day in the year the person is expected to die.</li>
     </ul>
     <p><a href="./">Read your obituary</a></p>
   </main>

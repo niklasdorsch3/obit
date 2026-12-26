@@ -1,5 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
+require("./countries.js");
 require("./calc.js");
 const O = globalThis.Obit;
 const now = 2027;
@@ -35,6 +36,20 @@ test("every allowed age works", () => {
   for (let age = O.MIN_AGE; age <= O.MAX_AGE; age++)
     assert.ok(O.lifetimeRevenue({ age, screenHours: 24, now }) > 0);
 });
+test("country changes the total and the life expectancy", () => {
+  const p = { age: 35, screenHours: 5, now };
+  assert.equal(O.lifetimeRevenue({ ...p, country: "US" }), O.lifetimeRevenue(p));
+  assert.equal(O.countryShare("CA"), 1);
+  assert.ok(Math.abs(O.countryShare("DE") - 0.333) < 0.001);
+  assert.equal(O.yearsLeft(35, "DE"), O.COUNTRIES.DE[1][5]);
+  assert.ok(Math.abs(O.yearsLeft(37, "DE") - (O.COUNTRIES.DE[1][5] * 3 + O.COUNTRIES.DE[1][6] * 2) / 5) < 1e-9);
+});
+test("every country works at every age", () => {
+  assert.ok(Object.keys(O.COUNTRIES).length > 200);
+  for (const country of Object.keys(O.COUNTRIES))
+    for (let age = O.MIN_AGE; age <= O.MAX_AGE; age++)
+      assert.ok(O.lifetimeRevenue({ age, screenHours: 1, country, now }) > 0, country + age);
+});
 test("link round trips and holds only output", () => {
   const result = { name: "Zoë & Bob #1", total: 23900, date: "2072-03-14", version: 2 };
   const link = O.encodeResult(result);
@@ -52,4 +67,23 @@ test("missing or bad dates are ignored", () => {
 test("bad links are rejected", () => {
   for (const bad of ["", "#", "#total=-5&v=0", "#total=abc&v=0", "#total=5", "#total=99999999&v=0"])
     assert.equal(O.decodeResult(bad), null);
+});
+test("sources.html matches the code", () => {
+  const page = require("node:fs").readFileSync(require("node:path").join(__dirname, "sources.html"), "utf8");
+  const shown = Object.fromEntries([...page.matchAll(/data-check="([^"]+)" value="([^"]+)"/g)].map((m) => [m[1], Number(m[2])]));
+  const example = (country) => O.lifetimeRevenue({ age: 35, screenHours: 5, country, now });
+  const code = {
+    adultShare: O.ADULT_SHARE_OF_REVENUE, scrollShare: O.TYPICAL_SCROLL_SHARE,
+    inflation: O.INFLATION, growth: O.REAL_GROWTH, "example.US": example("US"), "example.DE": example("DE"),
+  };
+  for (const c of ["CA", "DE", "JP", "BR"]) code["share." + c] = O.countryShare(c);
+  for (let y = 2020; y <= 2025; y++) {
+    code["revenue." + y] = O.AD_REVENUE[y];
+    code["adults." + y] = O.ADULTS[y];
+    code["minutes." + y] = O.SOCIAL_MINUTES[y];
+    code["rate." + y] = O.ratePerScrollHour(y);
+  }
+  assert.deepEqual(Object.keys(shown).sort(), Object.keys(code).sort());
+  for (const key in code) assert.ok(Math.abs(shown[key] - code[key]) < 0.006, `${key}: page ${shown[key]}, code ${code[key]}`);
+  for (const key in code) if (code[key] < 2) assert.ok(Math.abs(shown[key] - code[key]) < 0.0001, key);
 });

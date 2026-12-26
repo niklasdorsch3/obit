@@ -68,7 +68,23 @@ dd { margin: 0.15rem 0 0; }
   font: 300 1.5rem/1 var(--sans); color: inherit; background: none; border: 0; border-radius: 0; outline: none;
   appearance: textfield; -moz-appearance: textfield;
 }
+.field select {
+  flex: 1; min-width: 0; width: 0; min-height: 3.5rem; padding: 0; text-align: right; text-align-last: right; text-overflow: ellipsis;
+  font: 300 1.5rem/1.3 var(--sans); color: inherit; background: none; border: 0; border-radius: 0; outline: none;
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+}
+.field option { font-size: 1rem; color: var(--ink); background: var(--paper); }
 .field input::-webkit-inner-spin-button, .field input::-webkit-outer-spin-button { appearance: none; margin: 0; }
 .machine button { width: 100%; margin-top: 0.5rem; padding: 1rem; }
 .machine button:disabled { background: transparent; color: var(--faded); border-color: #2c3135; cursor: default; }
 .field input::placeholder { color: #6f777d; opacity: 1; }
+
+.source { border-top: 1px solid var(--ink); padding: 0.9rem 0 1.4rem; }
+.source h3 { font-size: 1.25rem; line-height: 1.25; margin: 0 0 0.5rem; }
+.source dl { display: grid; grid-template-columns: 8rem 1fr; gap: 0.35rem 1rem; margin: 0; }
+.source dt { margin: 0; font: 600 0.875rem/1.7 var(--sans); }
+.source dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.sources ol { padding-left: 1.3rem; }
+.sources li { margin-bottom: 0.35rem; }
+code { font-size: 0.875em; }
+@media (max-width: 34rem) { .source dl { grid-template-columns: 1fr; gap: 0; } .source dt { margin-top: 0.5rem; } }

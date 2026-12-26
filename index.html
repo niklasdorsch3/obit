@@ -39,6 +39,10 @@
           <input id="scroll" placeholder="0" name="scroll" type="number" inputmode="decimal" min="0" max="24" step="any">
         </div>
         <div class="field">
+          <label for="country">Country <span>optional</span></label>
+          <select id="country" name="country"></select>
+        </div>
+        <div class="field">
           <label for="name">Name <span>optional, shown in shared link</span></label>
           <input id="name" placeholder="Jane Doe" name="name" type="text" maxlength="60">
         </div>
@@ -59,6 +63,7 @@
 
   <footer><a href="sources.html">Sources</a></footer>
 
+  <script src="countries.js"></script>
   <script src="calc.js"></script>
   <script src="app.js"></script>
 </body>

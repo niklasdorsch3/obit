@@ -24,6 +24,12 @@
     });
   }
 
+  const names = new Intl.DisplayNames(["en"], { type: "region" });
+  Object.keys(Obit.COUNTRIES)
+    .map((code) => [names.of(code), code])
+    .sort(([a], [b]) => a.localeCompare(b, "en"))
+    .forEach(([name, code]) => form.country.add(new Option(name, code, code === "US", code === "US")));
+
   let trip = 0;
 
   // Run the year on the form forward to the given one, then call arrive.
@@ -78,14 +84,16 @@
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const age = Number(form.age.value);
+    const country = form.country.value;
     const now = decimalYear(new Date());
     const total = Obit.lifetimeRevenue({
       age,
       screenHours: Number(form.screen.value),
       scrollHours: form.scroll.value === "" ? null : Number(form.scroll.value),
+      country,
       now,
     });
-    const date = Obit.deathDate({ age, now, random: Math.random() });
+    const date = Obit.deathDate({ age, country, now, random: Math.random() });
     const link = Obit.encodeResult({
       name: form.name.value.trim(),
       total: Obit.roundMoney(total),

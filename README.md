@@ -12,7 +12,7 @@ Everything the obituary needs is after the `#`: `name` (if given), `total`, `dat
 
 ## The estimate
 
-The formula, every number, its source and the assumptions are on the sources page, `sources.html`. The numbers themselves are at the top of `calc.js`. Change both together.
+The formula, every number, its source and the assumptions are on the sources page, `sources.html`. The numbers themselves are in `calc.js`, and `countries.js` holds life expectancy by country (rebuild it with `tools/countries.py`). Change the page and the code together: a test fails if they differ.
 
 ## Fonts
 
