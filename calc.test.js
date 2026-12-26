@@ -94,3 +94,11 @@ test("sources.html matches the code", () => {
   for (const key in code) assert.ok(Math.abs(shown[key] - code[key]) < 0.006, `${key}: page ${shown[key]}, code ${code[key]}`);
   for (const key in code) if (code[key] < 2) assert.ok(Math.abs(shown[key] - code[key]) < 0.0001, key);
 });
+test("example.csv is up to date and adds up to the worked example", () => {
+  const { execFileSync } = require("node:child_process");
+  const path = require("node:path");
+  const made = execFileSync(process.execPath, [path.join(__dirname, "tools/example.js")], { encoding: "utf8" });
+  assert.equal(require("node:fs").readFileSync(path.join(__dirname, "example.csv"), "utf8"), made);
+  const last = Number(made.trim().split("\n").pop().split(",").pop());
+  assert.ok(Math.abs(last - O.lifetimeRevenue({ age: 35, screenHours: 5, now })) < 0.01);
+});
