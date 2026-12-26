@@ -24,14 +24,38 @@
     });
   }
 
+  let trip = 0;
+
+  // Run the year on the form forward to the given one, then call arrive.
+  function travel(to, arrive) {
+    const from = new Date().getFullYear();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return arrive();
+    const length = 1600;
+    const start = performance.now();
+    $("go").disabled = true;
+    function step(time) {
+      const t = Math.min(Math.max((time - start) / length, 0), 1);
+      const eased = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+      $("year").textContent = Math.round(from + (to - from) * eased);
+      if (t < 1) trip = requestAnimationFrame(step);
+      else trip = setTimeout(arrive, 350);
+    }
+    trip = requestAnimationFrame(step);
+  }
+
   function render(moveFocus) {
     const result = Obit.decodeResult(location.hash);
+    cancelAnimationFrame(trip);
+    clearTimeout(trip);
+    $("go").disabled = false;
+    $("year").textContent = new Date().getFullYear();
+    document.documentElement.classList.toggle("machine", !result);
     $("form-view").hidden = Boolean(result);
     $("obituary-view").hidden = !result;
     $("status").textContent = "";
     showDate(result && result.date ? new Date(result.date + "T00:00:00") : new Date());
     if (!result) {
-      document.title = "Obituaries | The Daily Feed";
+      document.title = "Read your obituary";
       if (moveFocus) $("form-title").focus();
       return;
     }
@@ -61,12 +85,14 @@
       scrollHours: form.scroll.value === "" ? null : Number(form.scroll.value),
       now,
     });
-    location.hash = Obit.encodeResult({
+    const date = Obit.deathDate({ age, now, random: Math.random() });
+    const link = Obit.encodeResult({
       name: form.name.value.trim(),
       total: Obit.roundMoney(total),
-      date: Obit.deathDate({ age, now, random: Math.random() }),
+      date,
       version: Math.floor(Math.random() * OBITUARIES.length),
     });
+    travel(Number(date.slice(0, 4)), () => { location.hash = link; });
   });
 
   $("share").addEventListener("click", async () => {
