@@ -1,6 +1,6 @@
 # obit
 
-Read your obituary: 1-2 sentences about how much ad money you made by scrolling. It's at [obit.day](https://obit.day/).
+Read your obituary: a short newspaper obituary about how much ad money you made by scrolling. It's at [obit.day](https://obit.day/).
 
 ## Your info stays private
 

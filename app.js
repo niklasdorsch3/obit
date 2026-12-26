@@ -1,29 +1,50 @@
 (function () {
-  // Each obituary is two sentences: the total, then the hourly pay.
+  // Each obituary has a line under the name, how they died and who survives them.
   // Shared links store a position in this list, so only add to the end.
+  // Older links have no hourly figure or date, so those parts can be left out.
   const OBITUARIES = [
-    [
-      (name, money) => `${name} made us ${money} in ad revenue over a lifetime of scrolling, and never once asked for a cut.`,
-      (hourly) => `That's ${hourly} an hour, and every cent went to someone who deserved it: us.`,
-    ],
-    [
-      (name, money) => `${name} leaves behind friends, family and ${money} in ad revenue, which is with us now, in a better place.`,
-      (hourly) => `At ${hourly} an hour, this was the best employee we never had to pay.`,
-    ],
-    [
-      (name, money) => `${name} could have done anything with one precious life, and chose to make us ${money} by watching ads.`,
-      (hourly) => `The job made us ${hourly} an hour and paid $0, so it must have been love.`,
-    ],
-    [
-      (name, money) => `${name} passed away peacefully, mid-scroll, after making us ${money} in ad revenue.`,
-      (hourly) => `That's ${hourly} for every hour worked, and we're so touched we got to keep all of it.`,
-    ],
-    [
-      (name, money) => `${name} made us ${money} by watching ads, so in lieu of flowers, please keep scrolling.`,
-      (hourly) => `The position is now open: the work is worth ${hourly} an hour, and the pay is $0.`,
-    ],
+    {
+      line: (money) => `A lifetime of scrolling made us ${money}`,
+      died: (name, on) => `${name} passed away peacefully${on}, phone in hand.`,
+      survived: "Survived by our profits, and by a habit we designed.",
+      pay: (hourly) => `It earned us ${hourly} an hour.`,
+    },
+    {
+      line: (money) => `Gave us ${money} in ad revenue`,
+      died: (name, on, hours) => `${name} passed away${on}, after ${hours} of devoted scrolling.`,
+      survived: "Survived by our shareholders, who are doing very well.",
+      pay: (hourly) => `Making it hard to stop earned us ${hourly} an hour.`,
+    },
+    {
+      line: (money) => `An unpaid career, worth ${money} to us`,
+      died: (name, on) => `${name} passed away peacefully${on}, mid-scroll.`,
+      survived: "Survived by a feed we built to be impossible to put down.",
+      pay: (hourly) => `It made us ${hourly} an hour.`,
+    },
+    {
+      line: (money) => `Made us ${money}, and never asked for a cut`,
+      died: (name, on) => `${name} left us${on}, with one more video to go.`,
+      survived: "Survived by our record profits.",
+      pay: (hourly) => `We made ${hourly} an hour from someone who couldn't stop, and we're so proud.`,
+    },
+    {
+      line: (money) => `One precious life, ${money} in ad revenue`,
+      died: (name, on) => `${name} passed away${on}, surrounded by notifications.`,
+      survived: "Survived by an addiction we made ourselves.",
+      pay: (hourly) => `It pays us ${hourly} an hour, so in lieu of flowers, please keep scrolling.`,
+    },
   ];
-  const NO_REVENUE = (name) => `${name} made us $0 in ad revenue. We have no further comment at this time.`;
+  const NO_REVENUE = {
+    line: (money) => `Made us ${money} in ad revenue`,
+    died: (name, on) => `${name} passed away${on}.`,
+    survived: "We have no further comment at this time.",
+  };
+
+  // Lifetime hours of scrolling, to two digits: "31,000 hours".
+  function hoursScrolled({ total, hourly }) {
+    if (!hourly) return "a lifetime";
+    return Number((total / hourly).toPrecision(2)).toLocaleString("en-US") + " hours";
+  }
 
   const $ = (id) => document.getElementById(id);
   const form = $("form");
@@ -138,12 +159,14 @@
     }
     const name = result.name || "A valued user";
     const money = "$" + result.total.toLocaleString("en-US");
-    const [total, pay] = OBITUARIES[result.version % OBITUARIES.length];
-    const sentences = result.total === 0 ? [NO_REVENUE(name)] : [total(name, money)];
-    if (result.total > 0 && result.hourly) sentences.push(pay("$" + result.hourly.toFixed(2)));
-    $("obituary-text").textContent = sentences.join(" ");
+    const words = result.total === 0 ? NO_REVENUE : OBITUARIES[result.version % OBITUARIES.length];
+    const on = result.date ? " on " + new Date(result.date + "T00:00:00").toLocaleDateString("en-US", { weekday: "long" }) : "";
+    const pay = result.hourly && words.pay ? " " + words.pay("$" + result.hourly.toFixed(2)) : "";
+    $("obituary-name").textContent = name;
+    $("obituary-line").textContent = words.line(money);
+    $("obituary-text").textContent = `${words.died(name, on, hoursScrolled(result))} ${words.survived}${pay}`;
     document.title = `${name} | The Daily Feed`;
-    if (moveFocus) $("obituary-text").focus();
+    if (moveFocus) $("obituary-name").focus();
     window.scrollTo(0, 0);
   }
 

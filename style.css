@@ -21,7 +21,7 @@ h1:focus { outline: none; }
   padding: 0.35rem 0; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); font: 400 0.875rem/1.5 var(--sans); font-variant-numeric: tabular-nums;
 }
 
-main { flex: 1; padding: 2.5rem 0 3rem; }
+main { flex: 1; padding: 1.75rem 0 3rem; }
 h1 { margin: 0 0 0.75rem; font-size: clamp(2rem, 7vw, 3.25rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
 
 button {
@@ -30,7 +30,10 @@ button {
 }
 button:hover { background: transparent; color: var(--ink); }
 
-#obituary-text { font-size: clamp(1.625rem, 5.5vw, 2.5rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.015em; text-wrap: pretty; }
+.section { font-size: clamp(2.75rem, 12vw, 4.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; padding-bottom: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--ink); }
+#obituary-name { font-size: clamp(1.75rem, 6vw, 2.5rem); margin: 0; }
+#obituary-line { font-size: clamp(1.25rem, 4.2vw, 1.5rem); line-height: 1.3; color: var(--faded); margin: 0.35rem 0 1.25rem; text-wrap: balance; }
+#obituary-text { font-size: clamp(1.25rem, 4.2vw, 1.5rem); line-height: 1.45; max-width: 36rem; text-wrap: pretty; }
 .actions { font: 400 1rem/1.5 var(--sans); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2.25rem; }
 
 .owners { margin-top: 4rem; border-top: 3px solid var(--ink); padding-top: 1rem; }
