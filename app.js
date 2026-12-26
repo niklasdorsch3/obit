@@ -75,10 +75,23 @@
 
   // Say where to find screen time on the phone they're using.
   const phone = /iPhone|Android/.exec(navigator.userAgent);
-  if (phone) {
-    $("where").textContent = { iPhone: "iPhone: Settings → Screen Time", Android: "Android: Settings → Digital Wellbeing" }[phone[0]];
-    $("where").hidden = false;
+  if (phone) $("where").textContent = "Don't guess: Settings → " + { iPhone: "Screen Time", Android: "Digital Wellbeing" }[phone[0]];
+
+  // Keep the name and age through a refresh. sessionStorage never leaves the
+  // browser and is cleared when the tab closes. Some browsers block it.
+  const KEPT = ["name", "age"];
+  function keep() {
+    try {
+      KEPT.forEach((id) => sessionStorage.setItem(id, $(id).value));
+    } catch {}
   }
+  function restore() {
+    try {
+      KEPT.forEach((id) => { $(id).value = sessionStorage.getItem(id) || ""; });
+    } catch {}
+  }
+  KEPT.forEach((id) => $(id).addEventListener("input", keep));
+  restore();
 
   // Have the newspaper's type ready, so its layout can be measured before it shows.
   document.fonts.load("800 1em Newsreader").catch(() => {});
@@ -213,7 +226,7 @@
     if (name !== name.toLowerCase()) return name;
     return name.replace(/(^|[\s'’-])(\p{L})/gu, (_, before, letter) => before + letter.toUpperCase());
   }
-  form.name.addEventListener("change", () => { form.name.value = capitalize(form.name.value); });
+  form.name.addEventListener("change", () => { form.name.value = capitalize(form.name.value); keep(); });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -259,6 +272,7 @@
   $("again").addEventListener("click", (event) => {
     event.preventDefault();
     form.reset();
+    restore();
     checkScroll();
     $("more").open = false;
     history.pushState(null, "", location.pathname + location.search);

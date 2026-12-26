@@ -7,7 +7,8 @@ Read your obituary: a short newspaper obituary about how much ad money you made 
 **Everything you type stays in your browser.** The page does the math on your device and never sends your answers anywhere.
 
 - There's no server, database, account, cookie, analytics or tracking. The page loads nothing from other companies. The news headlines under the obituary are plain links, so those sites only know about you if you tap one.
-- Your age, screen time, scrolling time and country are never saved or put in a link.
+- Your age, screen time, scrolling time and country are never put in a link.
+- Your name and age stay filled in if you refresh. Your browser holds them for that tab only and clears them when you close it. Screen time, scrolling time and country are never saved.
 - Nobody sees your obituary unless you share the link. The link does stay in your own browser history, like any page you visit.
 
 If you share the link, the people you send it to can see what the obituary shows: your name (if you typed one), the total, the average per hour and the date. The date is in the year you're expected to die, so someone could use it to work out roughly how old you are. Leave the name blank to keep it out of the link.
