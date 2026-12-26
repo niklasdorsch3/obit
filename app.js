@@ -208,6 +208,13 @@
   form.scroll.addEventListener("input", checkScroll);
   form.screen.addEventListener("input", checkScroll);
 
+  // "jane doe" becomes "Jane Doe". A name typed with any capitals is left as it is.
+  function capitalize(name) {
+    if (name !== name.toLowerCase()) return name;
+    return name.replace(/(^|[\s'’-])(\p{L})/gu, (_, before, letter) => before + letter.toUpperCase());
+  }
+  form.name.addEventListener("change", () => { form.name.value = capitalize(form.name.value); });
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const age = Number(form.age.value);
@@ -222,7 +229,7 @@
     };
     const date = Obit.deathDate({ age, country, now, random: Math.random() });
     const link = Obit.encodeResult({
-      name: form.name.value.trim(),
+      name: capitalize(form.name.value.trim()),
       total: Obit.roundMoney(Obit.lifetimeRevenue(person)),
       hourly: Obit.averagePerHour(person),
       date,
