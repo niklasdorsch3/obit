@@ -70,26 +70,25 @@ dd { margin: 0.15rem 0 0; }
 .machine body { max-width: 23rem; font-family: var(--sans); }
 .machine main { display: flex; flex-direction: column; justify-content: center; padding: 1rem 0; }
 #today { width: fit-content; font: 400 1.0625rem/1.4 var(--sans); color: var(--faded); font-variant-numeric: tabular-nums; white-space: nowrap; }
-#form-title { font: 500 clamp(2.25rem, 11vw, 2.75rem)/1.05 var(--sans); letter-spacing: -0.04em; margin: 0.4rem 0 1.5rem; }
+#form-title { font: 500 clamp(2.25rem, 11vw, 2.75rem)/1.05 var(--sans); letter-spacing: -0.04em; margin: 0.4rem 0 0.75rem; }
 #more summary { width: fit-content; padding: 0.4rem 0; font: 400 0.75rem/1.5 var(--sans); color: var(--faded); list-style: none; cursor: pointer; }
 #more summary::-webkit-details-marker { display: none; }
 #more summary:hover { color: var(--ink); }
 #more[open] summary { display: none; }
-.field { display: flex; align-items: center; gap: 1rem; border-top: 1px solid #2c3135; }
-.field:focus-within { border-top-color: var(--ink); }
-.field label { flex: 0 1 auto; padding: 0.7rem 0; font: 500 1rem/1.3 var(--sans); }
-.field span { display: block; color: var(--faded); font-size: 0.8125rem; font-weight: 400; }
-.field input {
-  flex: 1; min-width: 4.5rem; width: 0; min-height: 3.5rem; padding: 0; text-align: right;
-  font: 300 1.5rem/1 var(--sans); color: inherit; background: none; border: 0; border-radius: 0; outline: none;
-  appearance: textfield; -moz-appearance: textfield;
+#more[open] { padding-bottom: 0.75rem; }
+.field { border-bottom: 1px solid #2c3135; padding-top: 0.75rem; }
+.field:focus-within { border-bottom-color: var(--ink); }
+.field label { display: block; font: 500 0.9375rem/1.4 var(--sans); }
+.field span { color: var(--faded); font-size: 0.8125rem; font-weight: 400; margin-left: 0.35rem; }
+#where { display: block; margin-left: 0; }
+/* At least 16px, or iPhones zoom in when a field is tapped. */
+.field input, .field select {
+  display: block; width: 100%; min-height: 2.75rem; padding: 0; text-overflow: ellipsis;
+  font: 400 1.125rem/1.4 var(--sans); color: inherit; background: none; border: 0; border-radius: 0; outline: none;
+  appearance: none; -webkit-appearance: none;
 }
-#name { min-width: 7rem; }
-.field select {
-  flex: 1; min-width: 0; width: 0; min-height: 3.5rem; padding: 0; text-align: right; text-align-last: right; text-overflow: ellipsis;
-  font: 300 1.5rem/1.3 var(--sans); color: inherit; background: none; border: 0; border-radius: 0; outline: none;
-  appearance: none; -webkit-appearance: none; cursor: pointer;
-}
+.field input { appearance: textfield; -moz-appearance: textfield; }
+.field select { cursor: pointer; }
 .field option { font-size: 1rem; color: var(--ink); background: var(--paper); }
 .field input::-webkit-inner-spin-button, .field input::-webkit-outer-spin-button { appearance: none; margin: 0; }
 .machine button { width: 100%; margin-top: 0.5rem; padding: 1rem; }
