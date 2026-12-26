@@ -10,14 +10,15 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://obit.day/">
   <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <p class="masthead">The Daily Feed</p>
     <div class="dateline">
-      <span id="date"></span>
-      <span>Proudly owned by big tech</span>
+      <span><span id="weekday"></span><span id="day"></span></span>
+      <span id="owner">Proudly owned by big tech</span>
     </div>
   </header>
 

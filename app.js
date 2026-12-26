@@ -34,10 +34,12 @@
     return year + (date - start) / (new Date(year + 1, 0, 1) - start);
   }
 
+  const MONTHS = Array.from({ length: 12 }, (_, m) => new Date(2000, m, 1).toLocaleDateString("en-US", { month: "long" }));
+  const shortDate = (date) => `${MONTHS[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+
   function showDate(date) {
-    $("date").textContent = date.toLocaleDateString("en-US", {
-      weekday: "long", year: "numeric", month: "long", day: "numeric",
-    });
+    $("weekday").textContent = date.toLocaleDateString("en-US", { weekday: "long" }) + ", ";
+    $("day").textContent = shortDate(date);
   }
 
   const names = new Intl.DisplayNames(["en"], { type: "region" });
@@ -56,28 +58,61 @@
     $("where").hidden = false;
   }
 
+  // Have the newspaper's type ready, so its layout can be measured before it shows.
+  document.fonts.load("800 1em Newsreader").catch(() => {});
+
   let trip = 0;
 
-  const shortDate = (date) => date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  // Where the date will be printed on the newspaper. Lays the newspaper out and
+  // puts the form back before the browser draws anything.
+  function printedAt(date) {
+    const root = document.documentElement;
+    const swap = (paper) => {
+      root.classList.toggle("machine", !paper);
+      $("form-view").hidden = paper;
+      $("obituary-view").hidden = !paper;
+    };
+    showDate(date);
+    swap(true);
+    const box = $("day").getBoundingClientRect();
+    const place = { left: box.left, middle: (box.top + box.bottom) / 2, size: parseFloat(getComputedStyle($("day")).fontSize) };
+    swap(false);
+    return place;
+  }
 
-  // Run today's date on the form forward to the given one, then call arrive.
+  // Run today's date forward to the given one, move it to its place on the
+  // newspaper, then call arrive. The year, month and day each turn like a dial.
   function travel(to, arrive) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return arrive();
-    const from = Date.now();
-    const length = 1800;
-    const start = performance.now();
+    const from = new Date();
+    const years = to.getFullYear() - from.getFullYear();
+    const months = (to.getMonth() - from.getMonth() + 12) % 12;
+    const days = to.getDate() - from.getDate();
+    const length = 4000;
     $("go").disabled = true;
-    // The form fades, and the date moves to the middle and grows.
+
+    window.scrollTo(0, 0);
+    const place = printedAt(to);
     const view = $("form-view").getBoundingClientRect();
-    const today = $("today").getBoundingClientRect();
-    $("today").style.setProperty("--middle", `${(view.top + view.bottom - today.top - today.bottom) / 2}px`);
-    $("form-view").classList.add("travelling");
+    const box = $("today").getBoundingClientRect();
+    const middle = (box.top + box.bottom) / 2;
+    const size = parseFloat(getComputedStyle($("today")).fontSize);
+    $("today").style.transform = `translateY(${(view.top + view.bottom) / 2 - middle}px) scale(${Math.min(1.9, view.width / 170)})`;
+    document.documentElement.classList.add("travelling");
+
+    const start = performance.now();
     function step(time) {
       const t = Math.min(Math.max((time - start) / length, 0), 1);
-      const eased = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
-      $("today").textContent = shortDate(new Date(from + (to - from) * eased));
-      if (t < 1) trip = requestAnimationFrame(step);
-      else trip = setTimeout(arrive, 450);
+      const eased = (1 - Math.cos(Math.PI * t)) / 2;
+      const year = from.getFullYear() + Math.round(years * eased);
+      const month = (from.getMonth() + Math.round(months * eased)) % 12;
+      const day = Math.min(from.getDate() + Math.round(days * eased), new Date(year, month + 1, 0).getDate());
+      $("today").textContent = shortDate(new Date(year, month, day));
+      trip = t < 1 ? requestAnimationFrame(step) : setTimeout(land, 500);
+    }
+    function land() {
+      $("today").style.transform = `translate(${place.left - box.left}px, ${place.middle - middle}px) scale(${place.size / size})`;
+      trip = setTimeout(arrive, 1150);
     }
     trip = requestAnimationFrame(step);
   }
@@ -87,7 +122,8 @@
     cancelAnimationFrame(trip);
     clearTimeout(trip);
     $("go").disabled = false;
-    $("form-view").classList.remove("travelling");
+    document.documentElement.classList.remove("travelling");
+    $("today").style.transform = "";
     $("today").textContent = shortDate(new Date());
     document.documentElement.classList.toggle("machine", !result);
     document.documentElement.classList.toggle("arrive", Boolean(result));
