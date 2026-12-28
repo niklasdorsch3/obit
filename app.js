@@ -61,7 +61,9 @@
   const shortDate = (date) => monthDay(date) + date.getFullYear();
 
   function showDate(date) {
-    $("weekday").textContent = date.toLocaleDateString("en-US", { weekday: "long" }) + ", ";
+    const weekday = date.toLocaleDateString("en-US", { weekday: "long" });
+    $("weekday").textContent = weekday + ", ";
+    $("open-since").textContent = weekday;
     $("day").textContent = shortDate(date);
   }
 
@@ -95,7 +97,7 @@
   restore();
 
   // Have the newspaper's type ready, so its layout can be measured before it shows.
-  document.fonts.load("800 1em Newsreader").catch(() => {});
+  ["800 1em Newsreader", "1em Bowlby", "1em Yellowtail", "800 1em Barlow"].forEach((font) => document.fonts.load(font).catch(() => {}));
 
   let trip = 0;
 
@@ -209,7 +211,8 @@
     const pay = result.hourly && words.pay ? " " + words.pay("$" + result.hourly.toFixed(2)) : "";
     $("obituary-name").textContent = name;
     $("obituary-line").textContent = words.line(money);
-    $("obituary-text").textContent = `${words.died(name, on, hoursScrolled(result))} ${words.survived}${pay}`;
+    $("obituary-died").textContent = words.died(name, on, hoursScrolled(result));
+    $("obituary-survived").textContent = words.survived + pay;
     document.title = `${name} | The Daily Feed`;
     if (moveFocus) $("obituary-name").focus();
     window.scrollTo(0, 0);

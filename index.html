@@ -11,11 +11,15 @@
   <meta property="og:url" content="https://obit.day/">
   <link rel="icon" href="data:,">
   <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=b55c0a63">
+  <link rel="stylesheet" href="style.css?v=f759e7c9">
 </head>
-<body>
+<body class="daily">
   <header>
-    <p class="masthead">The Daily Feed</p>
+    <div class="top">
+      <p class="ear"><b>Today's weather</b> Unknown. Nobody looked up.</p>
+      <p class="masthead">The Daily Feed</p>
+      <p class="ear"><b>Price</b> Free</p>
+    </div>
     <div class="dateline">
       <span><span id="weekday"></span><span id="day"></span></span>
       <span id="owner">Proudly owned by big tech</span>
@@ -56,23 +60,37 @@
     </section>
 
     <article id="obituary-view" hidden>
+      <div class="page">
+      <div>
       <p class="section">Obituaries</p>
-      <h1 id="obituary-name" tabindex="-1"></h1>
-      <p id="obituary-line"></p>
-      <p id="obituary-text"></p>
-      <div class="actions">
-        <button type="button" id="share">Share</button>
-        <a href="./" id="again">Write your own</a>
-        <span id="status" role="status"></span>
+      <div class="obit">
+        <figure>
+          <img src="portrait.png" width="660" height="750" alt="Newspaper portrait of a person with no face, lit by the phone in their hands">
+          <figcaption>The deceased, as we knew them.</figcaption>
+        </figure>
+        <div class="head">
+          <h1 id="obituary-name" tabindex="-1"></h1>
+          <p id="obituary-line"></p>
+        </div>
+        <div class="story">
+          <p id="obituary-died"></p>
+          <aside class="ad shop" aria-label="Fake ad"><small>Obituary continues after this ad</small><b>GRIEVING?</b><span>Everything black, 40% off</span></aside>
+          <p id="obituary-survived"></p>
+          <div class="actions">
+            <button type="button" id="share">Share</button>
+            <a href="./" id="again">Write your own</a>
+            <span id="status" role="status"></span>
+          </div>
+        </div>
       </div>
 
-      <section class="owners" aria-labelledby="owners-title">
+      <section class="news first" aria-labelledby="owners-title">
         <h2 id="owners-title">More good news from our owners</h2>
         <p>Real headlines from our archive</p>
         <ul>
           <li>
-            <a href="https://www.pbs.org/newshour/nation/jury-finds-metas-platforms-are-harmful-to-children-in-1st-wave-of-social-media-addiction-lawsuits" rel="noreferrer">Jury finds Meta's platforms are harmful to children in 1st wave of social media addiction lawsuits</a>
-            <span>PBS News, 2026</span>
+            <a href="https://www.nbcnews.com/tech/security/meta-allows-repeat-scam-artists-target-seniors-report-says-rcna344068" rel="noreferrer">Facebook allows repeat scam artists to send ads to seniors, researchers say</a>
+            <span>NBC News, 2026</span>
           </li>
           <li>
             <a href="https://www.nbcnews.com/tech/tech-news/teens-parents-screen-time-happy-peaceful-anxious-rcna142157" rel="noreferrer">Teens, with mixed feelings about their own phones, say their parents need to log off</a>
@@ -83,12 +101,45 @@
             <span>CBS News, 2017</span>
           </li>
           <li>
+            <a href="https://www.pbs.org/newshour/nation/jury-finds-metas-platforms-are-harmful-to-children-in-1st-wave-of-social-media-addiction-lawsuits" rel="noreferrer">Jury finds Meta's platforms are harmful to children in 1st wave of social media addiction lawsuits</a>
+            <span>PBS News, 2026</span>
+          </li>
+        </ul>
+      </section>
+      </div>
+
+      <div class="rail">
+        <aside class="ad casket" aria-label="Fake ad">
+          <b>The bottomless casket</b>
+          <svg viewBox="0 0 200 92" aria-hidden="true"><path d="M4 27 62 3l134 24v38L62 89 4 65z" fill="#191b1c"/><path d="M12 32 63 11l125 22v26L63 81 12 60z" fill="#fff"/><rect x="26" y="29" width="22" height="34" rx="4" fill="#191b1c"/><rect x="30" y="33" width="14" height="26" fill="#ffd21f"/><path d="M64 36h92M64 46h108M64 56h78" stroke="#191b1c" stroke-width="4"/></svg>
+          <span>Built-in screen. Keep scrolling, forever.</span>
+          <small>Charger sold separately.</small>
+        </aside>
+        <aside class="ad thumb" aria-label="Fake ad">
+          <div><b>THUMB HURT?</b> <span>Use the other one!</span></div>
+          <svg viewBox="0 0 90 100" aria-hidden="true"><path d="M16 100V48C10 20 22 2 44 2s36 18 28 46v52z" fill="#fff"/><path d="M30 30c0-19 30-19 30 0v7H30z" fill="#ff9ec4"/><path d="M8 52h74v24H8z" fill="#ffd21f"/><path d="M36 58h18v12H36z" fill="#fff"/></svg>
+        </aside>
+        <section class="classifieds">
+          <h2>Classifieds</h2>
+          <p><b>Help wanted.</b> Scroller, full time. $0 an hour. Position open since <span id="open-since"></span>.</p>
+          <p><b>Lost.</b> Three hours. Last seen on the couch around 9 p.m.</p>
+          <p><b>For sale.</b> Reader locations, updated hourly. Consent already obtained.</p>
+          <p><b>Free to a good home.</b> Guitar. Never opened.</p>
+          <p><b>Found.</b> Dog, waiting by the door with his leash. Still there.</p>
+          <p><b>Swap.</b> 40 open tabs for one good night's sleep.</p>
+        </section>
+      </div>
+      </div>
+
+      <aside class="ad wide" aria-label="Fake ad"><b>Your family misses you</b> <span>Watch videos of other families. New ones every second.</span></aside>
+
+      <section class="news" aria-labelledby="more-owners-title">
+        <h2 id="more-owners-title">Even more good news from our owners</h2>
+        <p>Real headlines from our archive</p>
+        <ul>
+          <li>
             <a href="https://www.nbcnews.com/tech/social-media/mark-zuckerberg-apologizes-parents-online-child-safety-hearing-rcna136578" rel="noreferrer">Mark Zuckerberg apologizes to parents at online child safety hearing</a>
             <span>NBC News, 2024</span>
-          </li>
-          <li>
-            <a href="https://www.nbcnews.com/tech/security/meta-allows-repeat-scam-artists-target-seniors-report-says-rcna344068" rel="noreferrer">Facebook allows repeat scam artists to send ads to seniors, researchers say</a>
-            <span>NBC News, 2026</span>
           </li>
           <li>
             <a href="https://www.opb.org/article/2026/10/20/tiktok-staff-raised-child-safety-alarms-and-were-ignored/" rel="noreferrer">TikTok staff raised child safety alarms. Court records show executives failed to act</a>
@@ -107,10 +158,10 @@
     </article>
   </main>
 
-  <footer><a href="sources.html">Sources</a> <a href="https://github.com/niklasdorsch3/obit">GitHub</a></footer>
+  <footer><p>Made for my parents, to see if they can stop scrolling.</p> <a href="sources.html">Sources</a> <a href="https://github.com/niklasdorsch3/obit">GitHub</a></footer>
 
   <script src="countries.js?v=1b511029"></script>
   <script src="calc.js?v=5ca73ecc"></script>
-  <script src="app.js?v=06dc9dd8"></script>
+  <script src="app.js?v=c93e44ea"></script>
 </body>
 </html>

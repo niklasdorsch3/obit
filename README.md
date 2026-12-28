@@ -6,7 +6,7 @@ Read your obituary: a short newspaper obituary about how much ad money you made 
 
 **Everything you type stays in your browser.** The page does the math on your device and never sends your answers anywhere.
 
-- There's no server, database, account, cookie, analytics or tracking. The page loads nothing from other companies. The news headlines under the obituary are plain links, so those sites only know about you if you tap one.
+- There's no server, database, account, cookie, analytics or tracking. The page loads nothing from other companies. The ads in the newspaper are jokes: they're fake, link nowhere and track nothing. The news headlines are plain links, so those sites only know about you if you tap one.
 - Your age, screen time, scrolling time and country are never put in a link.
 - Your name and age stay filled in if you refresh. Your browser holds them for that tab only and clears them when you close it. Screen time, scrolling time and country are never saved.
 - Nobody sees your obituary unless you share the link. The link does stay in your own browser history, like any page you visit.
@@ -37,4 +37,4 @@ The numbers themselves are in `calc.js`, and `countries.js` holds life expectanc
 
 ## Fonts
 
-Newsreader and Libre Franklin, under the SIL Open Font License. Licenses are in `fonts/`.
+Newsreader and Libre Franklin for the news, and Bowlby One, Yellowtail and Barlow Condensed for the ads, all under open licenses. Licenses are in `fonts/`.
